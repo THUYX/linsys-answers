@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第8章 习题详解</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+<style>
+body{max-width:860px;margin:0 auto;padding:0 1.1em 3em;
+font-family:"Songti SC","SimSun","Noto Serif CJK SC",serif;
+line-height:1.8;color:#1a1a1a;background:#fdfdfb}
+.nav{position:sticky;top:0;background:#1F4E79;color:#fff;padding:.55em 1em;
+margin:0 -1.1em 1.2em;font-size:.92em;display:flex;gap:1em;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;opacity:.92}
+.nav a:hover{opacity:1;text-decoration:underline}
+h1{font-size:1.55em;border-bottom:2px solid #1F4E79;padding-bottom:.35em;margin-top:.6em}
+h2{font-size:1.15em;margin-top:1.8em;color:#1F4E79}
+strong{color:#111}
+p{margin:.55em 0;text-align:justify}
+code{background:#eef2f7;padding:.08em .35em;border-radius:3px;font-size:.92em}
+table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #ccc;padding:.3em .6em}
+.meta{color:#666;font-size:.88em;margin-top:2.4em;border-top:1px dashed #ccc;padding-top:.8em}
+@media (max-width:600px){body{font-size:15px}h1{font-size:1.3em}}
+</style></head>
+<body><div class="nav"><a href="ch07.html">← 上一章</a><a href="index.html">目录</a><a href="ch09.html">下一章 →</a><span style="margin-left:auto">线性系统理论 · 习题详解</span></div>
+<header id="title-block-header">
+<h1 class="title">第8章 习题详解</h1>
+</header>
+<h1
+id="第八章-多项式矩阵与有理函数矩阵的数学基础">第八章　多项式矩阵与有理函数矩阵的数学基础</h1>
+<h2 id="习题八">习题八</h2>
+<p><strong>8.1</strong>　判断下列多项式矩阵是否单模：<span
+class="math inline">\(\begin{bmatrix}s &amp; 1\\ 1 &amp;
+0\end{bmatrix}\)</span>、<span class="math inline">\(\begin{bmatrix}1
+&amp; s\\ 0 &amp; 1\end{bmatrix}\)</span>、<span
+class="math inline">\(\begin{bmatrix}s+1 &amp; s\\ s &amp;
+s-1\end{bmatrix}\)</span>。</p>
+<p><strong>解</strong>　（a）<span
+class="math inline">\(\det\begin{bmatrix}s&amp;1\\1&amp;0\end{bmatrix}=-1\)</span>，为非零常数，<strong>是单模矩阵</strong>；（b）<span
+class="math inline">\(\det\begin{bmatrix}1&amp;s\\0&amp;1\end{bmatrix}=1\)</span>，<strong>是单模矩阵</strong>；（c）<span
+class="math inline">\(\det\begin{bmatrix}s+1&amp;s\\s&amp;s-1\end{bmatrix}=(s+1)(s-1)-s^2=-1\)</span>，<strong>是单模矩阵</strong>。三个矩阵的行列式都与
+<span class="math inline">\(s\)</span>
+无关，故它们的逆仍是多项式矩阵——这正是单模矩阵的判据。</p>
+<p><strong>8.2</strong>　求 <span
+class="math inline">\(\boldsymbol{A}(s)=\begin{bmatrix}s^2 &amp; s\\ s
+&amp; 1\end{bmatrix}\)</span> 的史密斯形与不变因子。</p>
+<p><strong>解</strong>　<span
+class="math inline">\(\boldsymbol{A}(s)=\begin{bmatrix}s^2&amp;s\\s&amp;1\end{bmatrix}\)</span>，<span
+class="math inline">\(\det\boldsymbol{A}=s^2\cdot1-s\cdot
+s=0\)</span>，秩为 1。一阶子式为 <span
+class="math inline">\(s^2\)</span>、<span
+class="math inline">\(s\)</span>、<span
+class="math inline">\(s\)</span>、<span
+class="math inline">\(1\)</span>，其最大公因子为 <span
+class="math inline">\(1\)</span>，故 <span
+class="math inline">\(\varepsilon_1=1\)</span>。史密斯形为 <span
+class="math display">\[
+\mathrm{diag}\{1,\ 0\}.
+\]</span> 这说明 <span class="math inline">\(\boldsymbol{A}(s)\)</span>
+在等价意义下“只有一个非零的不变因子”，其零点结构是平凡的——虽然矩阵含
+<span class="math inline">\(s\)</span>
+的高次项，但它们可以被单模变换“消去”。</p>
+<p><strong>8.3</strong>　求 <span
+class="math inline">\(\boldsymbol{A}(s)=\begin{bmatrix}s &amp; 1\\ 0
+&amp; s+1\end{bmatrix}\)</span> 的行埃尔米特形。</p>
+<p><strong>解</strong>　<span
+class="math inline">\(\boldsymbol{A}(s)=\begin{bmatrix}s&amp;1\\0&amp;s+1\end{bmatrix}\)</span>
+已满足行埃尔米特形的条件：上三角、对角元 <span
+class="math inline">\(s\)</span> 与 <span
+class="math inline">\(s+1\)</span> 均首一、非对角元 <span
+class="math inline">\(1\)</span> 的次数 <span
+class="math inline">\(0\)</span> 小于对角元 <span
+class="math inline">\(s\)</span> 的次数 <span
+class="math inline">\(1\)</span>。故其行埃尔米特形就是自身： <span
+class="math display">\[
+\boldsymbol{H}(s)=\begin{bmatrix}s&amp;1\\0&amp;s+1\end{bmatrix}.
+\]</span></p>
+<p><strong>8.4</strong>　证明：<span
+class="math inline">\(\boldsymbol{A}(s)\)</span> 与 <span
+class="math inline">\(\boldsymbol{B}(s)\)</span>
+右互质的充要条件是式（8.5）成立。</p>
+<p><strong>解</strong>　<strong>必要性</strong>：若存在 <span
+class="math inline">\(\boldsymbol{X}\)</span>、<span
+class="math inline">\(\boldsymbol{Y}\)</span> 使 <span
+class="math inline">\(\boldsymbol{X}\boldsymbol{A}+\boldsymbol{Y}\boldsymbol{B}=\boldsymbol{I}\)</span>，则对任意
+<span class="math inline">\(s\)</span>，<span
+class="math inline">\(\begin{bmatrix}\boldsymbol{A}(s)\\
+\boldsymbol{B}(s)\end{bmatrix}\)</span> 的零空间必为零（否则左乘 <span
+class="math inline">\([\boldsymbol{X},\boldsymbol{Y}]\)</span> 得 <span
+class="math inline">\(\boldsymbol{0}=\boldsymbol{I}\)</span>，矛盾），故其秩为列数
+<span
+class="math inline">\(q\)</span>。<strong>充分性</strong>：若对一切
+<span class="math inline">\(s\)</span> 秩为 <span
+class="math inline">\(q\)</span>，则 <span
+class="math inline">\(\boldsymbol{A}\)</span>、<span
+class="math inline">\(\boldsymbol{B}\)</span>
+无公共右零点，由多项式矩阵的贝祖恒等式，其 gcrd
+为单模矩阵，即右互质。两种表述等价。</p>
+<p><strong>8.5</strong>　设 <span
+class="math inline">\(\boldsymbol{D}(s)=\begin{bmatrix}s+1 &amp; 0\\ 0
+&amp; s^2+3s+2\end{bmatrix}\)</span>，判断其是否列既约，并计算 <span
+class="math inline">\(\mathrm{deg}\,\mathrm{det}\,\boldsymbol{D}\)</span>
+与列次数之和。</p>
+<p><strong>解</strong>　<span
+class="math inline">\(\boldsymbol{D}(s)=\begin{bmatrix}s+1&amp;0\\0&amp;s^2+3s+2\end{bmatrix}=\begin{bmatrix}s+1&amp;0\\0&amp;(s+1)(s+2)\end{bmatrix}\)</span>。两列的列次数为
+<span class="math inline">\(k_1=1\)</span>、<span
+class="math inline">\(k_2=2\)</span>，列首系数矩阵为 <span
+class="math inline">\(\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix}\)</span>，满秩，故<strong>列既约</strong>。<span
+class="math inline">\(\det\boldsymbol{D}=(s+1)^2(s+2)\)</span>，<span
+class="math inline">\(\deg\det\boldsymbol{D}=3\)</span>；列次数之和
+<span
+class="math inline">\(k_1+k_2=3\)</span>，二者相等，符合式（8.6）。</p>
+<p><strong>8.6</strong>　把 <span
+class="math inline">\(\boldsymbol{G}(s)=\begin{bmatrix}\dfrac{1}{s+1}
+&amp; \dfrac{s}{s+2}\\ 0 &amp; \dfrac{1}{s+3}\end{bmatrix}\)</span>
+写成右 MFD 与左 MFD，并判断各自是否互质。</p>
+<p><strong>解</strong>　<strong>右 MFD</strong>：按列通分，第 1 列分母取
+<span class="math inline">\(s+1\)</span>，第 2 列分母取 <span
+class="math inline">\((s+2)(s+3)\)</span>，得 <span
+class="math display">\[
+\boldsymbol{N}(s)=\begin{bmatrix}1&amp;s(s+3)\\0&amp;s+2\end{bmatrix},\qquad
+\boldsymbol{D}(s)=\begin{bmatrix}s+1&amp;0\\0&amp;(s+2)(s+3)\end{bmatrix}.
+\]</span> 在 <span class="math inline">\(s=-1,-2,-3\)</span> 处检验
+<span class="math inline">\([\boldsymbol{D};\boldsymbol{N}]\)</span>
+的秩均为 2，故右互质，<strong>不可简约</strong>。<strong>左
+MFD</strong>：按行通分， <span class="math display">\[
+\boldsymbol{D}_L(s)=\begin{bmatrix}(s+1)(s+2)&amp;0\\0&amp;s+3\end{bmatrix},\qquad
+\boldsymbol{N}_L(s)=\begin{bmatrix}s+2&amp;s(s+1)\\0&amp;1\end{bmatrix},
+\]</span> 同样满足 <span
+class="math inline">\(\boldsymbol{G}=\boldsymbol{D}_L^{-1}\boldsymbol{N}_L\)</span>，且可验证其左互质。两种
+MFD 描述同一传递函数矩阵，只是“分母在左还是在右”不同。</p>
+<p><strong>8.7</strong>　说明：为什么“单模变换不改变传递函数矩阵”？（提示：用
+MFD 的左右乘解释。）</p>
+<p><strong>解</strong>　设 <span
+class="math inline">\(\boldsymbol{G}=\boldsymbol{N}\boldsymbol{D}^{-1}\)</span>，用单模矩阵
+<span class="math inline">\(\boldsymbol{U}\)</span> 右乘分子分母得 <span
+class="math inline">\((\boldsymbol{N}\boldsymbol{U})(\boldsymbol{D}\boldsymbol{U})^{-1}=\boldsymbol{N}\boldsymbol{U}\boldsymbol{U}^{-1}\boldsymbol{D}^{-1}=\boldsymbol{N}\boldsymbol{D}^{-1}\)</span>，值不变；用
+<span class="math inline">\(\boldsymbol{V}\)</span> 左乘得 <span
+class="math inline">\((\boldsymbol{V}\boldsymbol{N})(\boldsymbol{V}\boldsymbol{D})^{-1}=\boldsymbol{V}\boldsymbol{N}\boldsymbol{D}^{-1}\boldsymbol{V}^{-1}\)</span>，对右
+MFD 而言这相当于对 <span class="math inline">\(\boldsymbol{G}\)</span>
+作“输入侧的单模变换”，而对传递函数矩阵本身（作为有理函数矩阵）不改变其零极点结构。因此，单模变换是“不改变系统外部行为”的等价变换，其作用类似于状态空间中的坐标变换。</p>
+</body>
+</html>

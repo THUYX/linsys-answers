@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第12章 习题详解</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+<style>
+body{max-width:860px;margin:0 auto;padding:0 1.1em 3em;
+font-family:"Songti SC","SimSun","Noto Serif CJK SC",serif;
+line-height:1.8;color:#1a1a1a;background:#fdfdfb}
+.nav{position:sticky;top:0;background:#1F4E79;color:#fff;padding:.55em 1em;
+margin:0 -1.1em 1.2em;font-size:.92em;display:flex;gap:1em;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;opacity:.92}
+.nav a:hover{opacity:1;text-decoration:underline}
+h1{font-size:1.55em;border-bottom:2px solid #1F4E79;padding-bottom:.35em;margin-top:.6em}
+h2{font-size:1.15em;margin-top:1.8em;color:#1F4E79}
+strong{color:#111}
+p{margin:.55em 0;text-align:justify}
+code{background:#eef2f7;padding:.08em .35em;border-radius:3px;font-size:.92em}
+table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #ccc;padding:.3em .6em}
+.meta{color:#666;font-size:.88em;margin-top:2.4em;border-top:1px dashed #ccc;padding-top:.8em}
+@media (max-width:600px){body{font-size:15px}h1{font-size:1.3em}}
+</style></head>
+<body><div class="nav"><a href="ch11.html">← 上一章</a><a href="index.html">目录</a><a href="ch13.html">下一章 →</a><span style="margin-left:auto">线性系统理论 · 习题详解</span></div>
+<header id="title-block-header">
+<h1 class="title">第12章 习题详解</h1>
+</header>
+<h1
+id="第十二章-线性系统的复频率域综合">第十二章　线性系统的复频率域综合</h1>
+<h2 id="习题十二">习题十二</h2>
+<p><strong>12.1</strong>　设 <span
+class="math inline">\(g(s)=\dfrac{1}{s^2+3s+2}\)</span>，用式（12.2）求使闭环极点为
+<span class="math inline">\(-4,-5\)</span> 的状态反馈增益，并与第 6
+章的直接代入法比较。</p>
+<p><strong>解</strong>　<span
+class="math inline">\(g(s)=\dfrac{1}{s^2+3s+2}\)</span>，其能控规范形为
+<span
+class="math inline">\(\boldsymbol{A}=\begin{bmatrix}0&amp;1\\-2&amp;-3\end{bmatrix}\)</span>、<span
+class="math inline">\(\boldsymbol{b}=\begin{bmatrix}0\\1\end{bmatrix}\)</span>。由式（12.2），
+<span class="math display">\[
+\boldsymbol{k}^{\mathrm{T}}\mathrm{adj}(s\boldsymbol{I}-\boldsymbol{A})\boldsymbol{b}
+=\boldsymbol{k}^{\mathrm{T}}\begin{bmatrix}1\\ s\end{bmatrix}=k_1+k_2s,
+\]</span> 故闭环特征多项式为 <span
+class="math inline">\(s^2+(3+k_2)s+(2+k_1)\)</span>。要求 <span
+class="math inline">\((s+4)(s+5)=s^2+9s+20\)</span>，得 <span
+class="math inline">\(k_1=18\)</span>、<span
+class="math inline">\(k_2=6\)</span>，即 <span
+class="math inline">\(\boldsymbol{k}^{\mathrm{T}}=[18,\
+6]\)</span>。与第 6
+章直接代入法相比：<strong>频域法只需比较多项式系数，关于 <span
+class="math inline">\(\boldsymbol{k}\)</span>
+是线性的；时域法要展开行列式，关于 <span
+class="math inline">\(\boldsymbol{k}\)</span>
+是非线性的</strong>。小规模问题时二者等价，大规模问题时频域法更易参数化。</p>
+<p><strong>12.2</strong>　说明：为什么观测器-控制器型补偿器（12.4）的极点是观测器极点？其零点由什么决定？</p>
+<p><strong>解</strong>　补偿器 <span
+class="math inline">\(\boldsymbol{K}_c(s)=\boldsymbol{K}(s\boldsymbol{I}-\boldsymbol{A}+\boldsymbol{B}\boldsymbol{K}+\boldsymbol{L}\boldsymbol{C})^{-1}\boldsymbol{L}\)</span>
+的极点即矩阵 <span
+class="math inline">\(\boldsymbol{A}-\boldsymbol{B}\boldsymbol{K}-\boldsymbol{L}\boldsymbol{C}\)</span>
+的特征值，它由观测器设计（<span
+class="math inline">\(\boldsymbol{L}\)</span>）与控制器设计（<span
+class="math inline">\(\boldsymbol{K}\)</span>）共同决定；当 <span
+class="math inline">\(\boldsymbol{K}\)</span> 相对 <span
+class="math inline">\(\boldsymbol{L}\)</span>
+较小时，其极点接近观测器极点 <span
+class="math inline">\(\sigma(\boldsymbol{A}-\boldsymbol{L}\boldsymbol{C})\)</span>，故常说“补偿器极点是观测器极点”。其零点由
+<span
+class="math inline">\(\boldsymbol{K}\,\mathrm{adj}(\cdot)\boldsymbol{L}\)</span>
+的零点决定，即“控制器增益与观测器增益’看到’的传递零点”，与对象的零点、控制器的零点都有关系。</p>
+<p><strong>12.3</strong>　设 <span
+class="math inline">\(\boldsymbol{G}(s)=\begin{bmatrix}\dfrac{1}{s+1}
+&amp; 0\\ 0 &amp;
+\dfrac{1}{s+2}\end{bmatrix}\)</span>，设计一个静态解耦补偿器，使 <span
+class="math inline">\(\boldsymbol{G}(0)\boldsymbol{K}_{c}=\boldsymbol{I}\)</span>。</p>
+<p><strong>解</strong>　<span
+class="math inline">\(\boldsymbol{G}(0)=\mathrm{diag}\{1,\
+1/2\}\)</span>，故取 <span class="math display">\[
+\boldsymbol{K}_c=\boldsymbol{G}^{-1}(0)=\begin{bmatrix}1&amp;0\\0&amp;2\end{bmatrix},
+\]</span> 则 <span
+class="math inline">\(\boldsymbol{G}(0)\boldsymbol{K}_c=\boldsymbol{I}\)</span>，实现<strong>静态解耦</strong>（稳态下两个通道互不影响）。若要求动态解耦，则需按结构特征量设计动态补偿器；静态解耦的优点是实现简单（两个比例系数），缺点是对动态耦合没有约束。</p>
+<p><strong>12.4</strong>　对系统 <span
+class="math inline">\(g(s)=\dfrac{1}{s(s+1)}\)</span>，设计一个含内模
+<span class="math inline">\(1/s\)</span>
+的补偿器，使系统无静差跟踪阶跃参考，并说明补偿器的可实现性。</p>
+<p><strong>解</strong>　<span
+class="math inline">\(g(s)=\dfrac{1}{s(s+1)}\)</span>
+在原点已有极点，故对象本身已含内模 <span
+class="math inline">\(1/s\)</span>；要无静差跟踪阶跃，只需保证闭环稳定且不消去该积分。取
+PI 补偿器 <span class="math display">\[
+k_c(s)=\frac{as+b}{s},
+\]</span> 闭环特征多项式为 <span
+class="math inline">\(s^3+s^2+as+b\)</span>。取期望极点 <span
+class="math inline">\(-2,-2,-3\)</span>，即 <span
+class="math inline">\((s+2)^2(s+3)=s^3+7s^2+16s+12\)</span>，得 <span
+class="math inline">\(a=16\)</span>、<span
+class="math inline">\(b=12\)</span>，即 <span class="math display">\[
+k_c(s)=16+\frac{12}{s}.
+\]</span> 该补偿器是真有理函数（<span
+class="math inline">\(s\to\infty\)</span> 时趋于
+16），可实现；其积分项保证对阶跃参考的无静差跟踪。</p>
+<p><strong>12.5</strong>　解释“回路传递恢复”的物理含义：为什么高增益 LQ
+能使闭环频域特性趋近开环的逆？</p>
+<p><strong>解</strong>　“回路传递恢复”指：当观测器足够快（<span
+class="math inline">\(\boldsymbol{L}\to\infty\)</span>）时，LQG
+的回路传递函数趋于 LQ 的回路传递函数 <span
+class="math inline">\(\boldsymbol{K}(s\boldsymbol{I}-\boldsymbol{A})^{-1}\boldsymbol{B}\)</span>。物理含义是：<strong>观测器越快，估计误差衰减越快，控制器“看到”的状态越接近真实状态，闭环的频域特性就越接近全状态反馈的情形</strong>。高增益
+LQ
+使回路在低频段呈“积分型”（增益大、抗扰强），在高频段呈“衰减型”（抗噪），LTR
+就是通过加快观测器把这一形状“恢复”到实际可实现的回路上。</p>
+<p><strong>12.6</strong>　比较状态反馈极点配置与补偿器极点配置的优缺点（最少各写三条），并从“可实现性”“鲁棒性”“阶数”三个角度讨论。</p>
+<p><strong>解</strong>　<strong>状态反馈极点配置</strong>：优点——（i）只要能控即可任意配置极点；（ii）设计直接、算法成熟（阿克曼公式、<code>place</code>）；（iii）不增加系统阶数。缺点——（i）要求全部状态可测，否则需观测器；（ii）增益可能很大，鲁棒性差；（iii）对建模误差敏感。<strong>补偿器极点配置</strong>：优点——（i）只需输出可测，工程可实现；（ii）可与频域指标（带宽、裕度）直接对应；（iii）阶数可选，便于折衷。缺点——（i）可配置的极点数目受补偿器阶数限制；（ii）设计方程非线性，需迭代；（iii）补偿器本身会引入噪声放大与相位滞后。<strong>结论</strong>：状态可测时优先用状态反馈；只有输出可测时用补偿器，并尽量降低阶数。</p>
+</body>
+</html>

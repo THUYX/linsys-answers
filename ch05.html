@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第5章 习题详解</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+<style>
+body{max-width:860px;margin:0 auto;padding:0 1.1em 3em;
+font-family:"Songti SC","SimSun","Noto Serif CJK SC",serif;
+line-height:1.8;color:#1a1a1a;background:#fdfdfb}
+.nav{position:sticky;top:0;background:#1F4E79;color:#fff;padding:.55em 1em;
+margin:0 -1.1em 1.2em;font-size:.92em;display:flex;gap:1em;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;opacity:.92}
+.nav a:hover{opacity:1;text-decoration:underline}
+h1{font-size:1.55em;border-bottom:2px solid #1F4E79;padding-bottom:.35em;margin-top:.6em}
+h2{font-size:1.15em;margin-top:1.8em;color:#1F4E79}
+strong{color:#111}
+p{margin:.55em 0;text-align:justify}
+code{background:#eef2f7;padding:.08em .35em;border-radius:3px;font-size:.92em}
+table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #ccc;padding:.3em .6em}
+.meta{color:#666;font-size:.88em;margin-top:2.4em;border-top:1px dashed #ccc;padding-top:.8em}
+@media (max-width:600px){body{font-size:15px}h1{font-size:1.3em}}
+</style></head>
+<body><div class="nav"><a href="ch04.html">← 上一章</a><a href="index.html">目录</a><a href="ch06.html">下一章 →</a><span style="margin-left:auto">线性系统理论 · 习题详解</span></div>
+<header id="title-block-header">
+<h1 class="title">第5章 习题详解</h1>
+</header>
+<h1
+id="第五章-系统的稳定性与李亚普诺夫方法">第五章　系统的稳定性与李亚普诺夫方法</h1>
+<h2 id="习题五">习题五</h2>
+<p><strong>5.1</strong>　判断下列系统的 BIBO
+稳定性与内部稳定性，并说明二者是否一致：</p>
+<p>（a）<span
+class="math inline">\(g(s)=\dfrac{s+1}{(s+1)(s-2)}\)</span>，相应的实现取
+<span
+class="math inline">\(\boldsymbol{A}=\mathrm{diag}\{-1,2\}\)</span>；</p>
+<p>（b）<span
+class="math inline">\(g(s)=\dfrac{1}{s^2+2s+2}\)</span>。</p>
+<p><strong>解</strong>　（a）<span
+class="math inline">\(g(s)=\dfrac{s+1}{(s+1)(s-2)}=\dfrac{1}{s-2}\)</span>，有右半平面极点
+<span class="math inline">\(s=2\)</span>，<strong>BIBO
+不稳定</strong>；取实现 <span
+class="math inline">\(\boldsymbol{A}=\mathrm{diag}\{-1,2\}\)</span>，含正特征值，<strong>内部不稳定</strong>。二者一致（都不稳定）。（b）<span
+class="math inline">\(g(s)=\dfrac{1}{s^2+2s+2}\)</span>，极点为 <span
+class="math inline">\(-1\pm\mathrm{j}\)</span>，左半平面，<strong>BIBO
+稳定</strong>；其可控可观实现 <span
+class="math inline">\(\boldsymbol{A}=\begin{bmatrix}0&amp;1\\-2&amp;-2\end{bmatrix}\)</span>
+特征值同为 <span
+class="math inline">\(-1\pm\mathrm{j}\)</span>，<strong>内部稳定</strong>。二者一致。</p>
+<p><strong>5.2</strong>　证明：若 <span
+class="math inline">\(\boldsymbol{A}\)</span> 稳定，则对任意正定 <span
+class="math inline">\(\boldsymbol{Q}\)</span>，李亚普诺夫方程（5.11）的解
+<span class="math inline">\(\boldsymbol{P}\)</span>
+可由式（5.12）给出，且 <span
+class="math inline">\(\boldsymbol{P}\)</span> 正定。</p>
+<p><strong>解</strong>　设 <span
+class="math inline">\(\boldsymbol{P}=\int_0^{\infty}\mathrm{e}^{\boldsymbol{A}^{\mathrm{T}}t}\boldsymbol{Q}\mathrm{e}^{\boldsymbol{A}t}\,\mathrm{d}t\)</span>（<span
+class="math inline">\(\boldsymbol{A}\)</span> 稳定保证积分收敛）。则
+<span class="math display">\[
+\boldsymbol{A}^{\mathrm{T}}\boldsymbol{P}+\boldsymbol{P}\boldsymbol{A}
+=\int_0^{\infty}\frac{\mathrm{d}}{\mathrm{d}t}\left(\mathrm{e}^{\boldsymbol{A}^{\mathrm{T}}t}\boldsymbol{Q}\mathrm{e}^{\boldsymbol{A}t}\right)\mathrm{d}t
+=\left[\mathrm{e}^{\boldsymbol{A}^{\mathrm{T}}t}\boldsymbol{Q}\mathrm{e}^{\boldsymbol{A}t}\right]_0^{\infty}=-\boldsymbol{Q}.
+\]</span> 正定性：对任意 <span
+class="math inline">\(\boldsymbol{x}\neq\boldsymbol{0}\)</span>，<span
+class="math inline">\(\boldsymbol{x}^{\mathrm{T}}\boldsymbol{P}\boldsymbol{x}=\int_0^{\infty}(\mathrm{e}^{\boldsymbol{A}t}\boldsymbol{x})^{\mathrm{T}}\boldsymbol{Q}(\mathrm{e}^{\boldsymbol{A}t}\boldsymbol{x})\mathrm{d}t&gt;0\)</span>，因为
+<span class="math inline">\(\mathrm{e}^{\boldsymbol{A}t}\)</span>
+非奇异且 <span
+class="math inline">\(\boldsymbol{Q}&gt;0\)</span>，被积函数在 <span
+class="math inline">\(t=0\)</span> 处为正。</p>
+<p><strong>5.3</strong>　设 <span
+class="math inline">\(\boldsymbol{A}=\begin{bmatrix}0 &amp; 1\\ -2 &amp;
+-3\end{bmatrix}\)</span>，取 <span
+class="math inline">\(\boldsymbol{Q}=\boldsymbol{I}\)</span>
+解李亚普诺夫方程，验证所得 <span
+class="math inline">\(\boldsymbol{P}\)</span>
+正定，并求二次型意义下的衰减系数。</p>
+<p><strong>解</strong>　设 <span
+class="math inline">\(\boldsymbol{P}=\begin{bmatrix}p&amp;q\\q&amp;r\end{bmatrix}\)</span>，由
+<span
+class="math inline">\(\boldsymbol{A}^{\mathrm{T}}\boldsymbol{P}+\boldsymbol{P}\boldsymbol{A}=-\boldsymbol{I}\)</span>
+逐元比较得 <span class="math display">\[
+-4q=-1,\qquad p-3q-2r=0,\qquad 2q-6r=-1,
+\]</span> 解得 <span class="math inline">\(q=\frac14\)</span>、<span
+class="math inline">\(r=\frac14\)</span>、<span
+class="math inline">\(p=\frac54\)</span>，即 <span
+class="math inline">\(\boldsymbol{P}=\begin{bmatrix}1.25&amp;0.25\\0.25&amp;0.25\end{bmatrix}\)</span>。其顺序主子式为
+<span class="math inline">\(1.25&gt;0\)</span>、<span
+class="math inline">\(1.25\times0.25-0.0625=0.25&gt;0\)</span>，故 <span
+class="math inline">\(\boldsymbol{P}\)</span> 正定。<span
+class="math inline">\(\boldsymbol{P}\)</span> 的特征值为 <span
+class="math inline">\(\lambda\approx1.309,\ 0.191\)</span>，由 <span
+class="math inline">\(\dot
+V\le-\frac{\lambda_{\min}(\boldsymbol{Q})}{\lambda_{\max}(\boldsymbol{P})}V\)</span>
+得衰减系数 <span class="math display">\[
+\alpha=\frac{\lambda_{\min}(\boldsymbol{Q})}{2\lambda_{\max}(\boldsymbol{P})}=\frac{1}{2\times1.309}\approx0.382
+.
+\]</span> 与真实闭环极点（<span
+class="math inline">\(-1,-2\)</span>）相比，<span
+class="math inline">\(\alpha=0.382\)</span>
+明显保守，说明二次型估计只给出“最坏情况”的衰减下界。</p>
+<p><strong>5.4</strong>　判断下列平衡点的稳定性（要求构造李亚普诺夫函数）：</p>
+<p>（a）<span class="math inline">\(\dot{x}_1=-x_1+x_2\)</span>，<span
+class="math inline">\(\dot{x}_2=-x_2\)</span>；</p>
+<p>（b）<span class="math inline">\(\dot{x}_1=x_2\)</span>，<span
+class="math inline">\(\dot{x}_2=-x_1-x_2^3\)</span>（提示：参见例
+5.3）。</p>
+<p><strong>解</strong>　（a）取 <span
+class="math inline">\(V=x_1^2+x_2^2\)</span>，沿轨迹 <span
+class="math display">\[
+\dot
+V=2x_1(-x_1+x_2)+2x_2(-x_2)=-2x_1^2+2x_1x_2-2x_2^2=-\left[x_1^2+(x_1-x_2)^2+x_2^2\right]&lt;0,
+\]</span> 故原点大范围渐近稳定。（b）取 <span
+class="math inline">\(V=\frac12(x_1^2+x_2^2)\)</span>，则 <span
+class="math display">\[
+\dot V=x_1x_2+x_2(-x_1-x_2^3)=-x_2^4\le0 .
+\]</span> <span class="math inline">\(\dot V=0\)</span> 仅当 <span
+class="math inline">\(x_2=0\)</span>；在集合 <span
+class="math inline">\(\{x_2=0\}\)</span> 上，<span
+class="math inline">\(\dot x_2=-x_1\)</span>，若要保持 <span
+class="math inline">\(\dot V\equiv0\)</span> 必须 <span
+class="math inline">\(x_1=0\)</span>，故由拉萨尔不变集原理，原点大范围渐近稳定。</p>
+<p><strong>5.5</strong>　证明：对线性系统，局部渐近稳定与全局渐近稳定等价；对非线性系统举例说明二者不等价。</p>
+<p><strong>解</strong>　线性系统：若原点局部渐近稳定，则存在 <span
+class="math inline">\(\delta&gt;0\)</span> 使 <span
+class="math inline">\(\|\boldsymbol{x}_0\|&lt;\delta\)</span> 时 <span
+class="math inline">\(\boldsymbol{x}(t)\to\boldsymbol{0}\)</span>；对任意
+<span class="math inline">\(\boldsymbol{x}_0\)</span>，取 <span
+class="math inline">\(\alpha=\delta/(2\|\boldsymbol{x}_0\|)\)</span>，由齐次性
+<span
+class="math inline">\(\boldsymbol{x}(t;\alpha\boldsymbol{x}_0)=\alpha\boldsymbol{x}(t;\boldsymbol{x}_0)\to\boldsymbol{0}\)</span>，而
+<span
+class="math inline">\(\boldsymbol{x}(t;\boldsymbol{x}_0)=\boldsymbol{x}(t;\alpha\boldsymbol{x}_0)/\alpha\to\boldsymbol{0}\)</span>，故全局渐近稳定。非线性反例：<span
+class="math inline">\(\dot x=-x+x^3\)</span>。线性化给出 <span
+class="math inline">\(\dot x=-x\)</span>，特征值为 <span
+class="math inline">\(-1\)</span>，故原点局部渐近稳定；但当 <span
+class="math inline">\(x_0&gt;1\)</span> 时 <span
+class="math inline">\(\dot x=x(x^2-1)&gt;0\)</span>，解单调增长至 <span
+class="math inline">\(+\infty\)</span>，故不是全局渐近稳定。</p>
+<p><strong>5.6</strong>　设 <span
+class="math inline">\(\boldsymbol{A}(t)=\begin{bmatrix}-1 &amp;
+2\mathrm{e}^{3t}\\ 0 &amp;
+-1\end{bmatrix}\)</span>，求其状态转移矩阵，并验证系统不稳定（尽管瞬时特征值恒为
+<span class="math inline">\(-1\)</span>）。</p>
+<p><strong>解</strong>　设 <span
+class="math inline">\(\boldsymbol{x}(t)=\boldsymbol{\Phi}(t,0)\boldsymbol{x}_0\)</span>。第二分量为
+<span
+class="math inline">\(x_2(t)=\mathrm{e}^{-t}x_{20}\)</span>；代入第一式
+<span class="math inline">\(\dot
+x_1=-x_1+2\mathrm{e}^{3t}\mathrm{e}^{-t}x_{20}=-x_1+2\mathrm{e}^{2t}x_{20}\)</span>，解得
+<span class="math display">\[
+x_1(t)=\mathrm{e}^{-t}x_{10}+\frac{2}{3}x_{20}\left(\mathrm{e}^{2t}-\mathrm{e}^{-t}\right).
+\]</span> 故 <span
+class="math inline">\(\boldsymbol{\Phi}(t,0)=\begin{bmatrix}\mathrm{e}^{-t}&amp;\frac23(\mathrm{e}^{2t}-\mathrm{e}^{-t})\\0&amp;\mathrm{e}^{-t}\end{bmatrix}\)</span>，其中
+<span class="math inline">\((1,2)\)</span> 元随 <span
+class="math inline">\(t\)</span> 指数增长，<span
+class="math inline">\(\|\boldsymbol{\Phi}(t,0)\|\to\infty\)</span>，系统<strong>不稳定</strong>。尽管
+<span class="math inline">\(\boldsymbol{A}(t)\)</span> 的瞬时特征值恒为
+<span class="math inline">\(-1\)</span>，但 <span
+class="math inline">\(\boldsymbol{A}(t)\)</span>
+不可交换、非正规，瞬时特征值不能决定稳定性——这是时变系统与定常系统的本质区别。</p>
+<p><strong>5.7</strong>　设 <span
+class="math inline">\(\boldsymbol{G}=\begin{bmatrix}0.5 &amp; 0\\ 0
+&amp; 1.2\end{bmatrix}\)</span>，判断离散系统的稳定性；若取 <span
+class="math inline">\(\boldsymbol{G}=\begin{bmatrix}0.5 &amp; 3\\ 0
+&amp; 0.5\end{bmatrix}\)</span>，结论是否改变？为什么？</p>
+<p><strong>解</strong>　<span
+class="math inline">\(\boldsymbol{G}=\mathrm{diag}\{0.5,1.2\}\)</span>：特征值模为
+<span class="math inline">\(0.5\)</span> 与 <span
+class="math inline">\(1.2\)</span>，有一个在单位圆外，<strong>不稳定</strong>。<span
+class="math inline">\(\boldsymbol{G}=\begin{bmatrix}0.5&amp;3\\0&amp;0.5\end{bmatrix}\)</span>：特征值
+<span class="math inline">\(0.5,0.5\)</span>，模均小于
+1，<strong>渐近稳定</strong>；虽然非对角元 <span
+class="math inline">\(3\)</span> 会在前几步造成“暂态放大”，但 <span
+class="math inline">\(\boldsymbol{G}^k\to\boldsymbol{0}\)</span>，长期行为收敛。这说明稳定性只看特征值所在圆，而暂态幅值还取决于特征向量的条件数。</p>
+<p><strong>5.8</strong>　对例 5.6 的系统，用 MATLAB 的 <code>lyap</code>
+求 <span class="math inline">\(\boldsymbol{P}\)</span>，计算 <span
+class="math inline">\(\kappa(\boldsymbol{P})\)</span> 与 <span
+class="math inline">\(\|\mathrm{e}^{\boldsymbol{A}t}\|\)</span>
+的最大值，并与式（5.20）的估计比较。</p>
+<p><strong>解</strong>　参考步骤：<code>P=lyap(A',Q)</code>（注意 MATLAB
+的 <code>lyap</code> 求解 <span
+class="math inline">\(\boldsymbol{A}\boldsymbol{P}+\boldsymbol{P}\boldsymbol{A}^{\mathrm{T}}+\boldsymbol{Q}=0\)</span>，需转置对齐）；<code>cond(P)</code>
+得 <span class="math inline">\(\kappa(\boldsymbol{P})\)</span>；对 <span
+class="math inline">\(t\)</span> 网格计算 <code>norm(expm(A*t))</code>
+取最大值，与 <span
+class="math inline">\(\sqrt{\kappa(\boldsymbol{P})}\)</span> 比较。通常
+<span
+class="math inline">\(\max_t\|\mathrm{e}^{\boldsymbol{A}t}\|\le\sqrt{\kappa(\boldsymbol{P})}\)</span>，且当
+<span class="math inline">\(\boldsymbol{A}\)</span>
+接近亏损时该界相当保守。</p>
+<p><strong>5.9</strong>　（MATLAB 练习）用
+<code>eig</code>、<code>lyap</code>、<code>norm</code>
+三个命令，对随机生成的 20 个稳定矩阵统计 <span
+class="math inline">\(\sqrt{\kappa(\boldsymbol{P})}\)</span> 与 <span
+class="math inline">\(\max_t\|\mathrm{e}^{\boldsymbol{A}t}\|\)</span>
+的关系，体会估计的保守程度。</p>
+<p><strong>解</strong>　参考步骤：循环 20 次生成随机稳定矩阵（如
+<code>A=randn(n)-3*eye(n)</code>），求 <span
+class="math inline">\(\boldsymbol{P}\)</span> 与 <span
+class="math inline">\(\kappa(\boldsymbol{P})\)</span>，再求 <span
+class="math inline">\(\max_t\|\mathrm{e}^{\boldsymbol{A}t}\|\)</span>，作散点图观察二者的相关性。结论：<span
+class="math inline">\(\sqrt{\kappa(\boldsymbol{P})}\)</span>
+是上界，二者正相关但不相等；条件数越大，估计越保守，这也说明“用二次型估计衰减”在高条件数时价值有限。</p>
+</body>
+</html>

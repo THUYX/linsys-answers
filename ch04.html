@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第4章 习题详解</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+<style>
+body{max-width:860px;margin:0 auto;padding:0 1.1em 3em;
+font-family:"Songti SC","SimSun","Noto Serif CJK SC",serif;
+line-height:1.8;color:#1a1a1a;background:#fdfdfb}
+.nav{position:sticky;top:0;background:#1F4E79;color:#fff;padding:.55em 1em;
+margin:0 -1.1em 1.2em;font-size:.92em;display:flex;gap:1em;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;opacity:.92}
+.nav a:hover{opacity:1;text-decoration:underline}
+h1{font-size:1.55em;border-bottom:2px solid #1F4E79;padding-bottom:.35em;margin-top:.6em}
+h2{font-size:1.15em;margin-top:1.8em;color:#1F4E79}
+strong{color:#111}
+p{margin:.55em 0;text-align:justify}
+code{background:#eef2f7;padding:.08em .35em;border-radius:3px;font-size:.92em}
+table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #ccc;padding:.3em .6em}
+.meta{color:#666;font-size:.88em;margin-top:2.4em;border-top:1px dashed #ccc;padding-top:.8em}
+@media (max-width:600px){body{font-size:15px}h1{font-size:1.3em}}
+</style></head>
+<body><div class="nav"><a href="ch03.html">← 上一章</a><a href="index.html">目录</a><a href="ch05.html">下一章 →</a><span style="margin-left:auto">线性系统理论 · 习题详解</span></div>
+<header id="title-block-header">
+<h1 class="title">第4章 习题详解</h1>
+</header>
+<h1
+id="第四章-线性系统的能控性与能观测性">第四章　线性系统的能控性与能观测性</h1>
+<h2 id="习题四">习题四</h2>
+<p><strong>4.1</strong>　判断下列系统的能控性与能观测性：</p>
+<p>（a）<span class="math inline">\(\boldsymbol{A}=\begin{bmatrix}1
+&amp; 1\\ 0 &amp; 2\end{bmatrix}\)</span>，<span
+class="math inline">\(\boldsymbol{b}=\begin{bmatrix}1\\0\end{bmatrix}\)</span>，<span
+class="math inline">\(\boldsymbol{c}^{\mathrm{T}}=\begin{bmatrix}0 &amp;
+1\end{bmatrix}\)</span>；</p>
+<p>（b）<span class="math inline">\(\boldsymbol{A}=\begin{bmatrix}1
+&amp; 0\\ 0 &amp; 2\end{bmatrix}\)</span>，<span
+class="math inline">\(\boldsymbol{b}=\begin{bmatrix}1\\1\end{bmatrix}\)</span>，<span
+class="math inline">\(\boldsymbol{c}^{\mathrm{T}}=\begin{bmatrix}1 &amp;
+-1\end{bmatrix}\)</span>。</p>
+<p><strong>解</strong>　（a）<span
+class="math inline">\(\boldsymbol{Q}_c=[\boldsymbol{b},\
+\boldsymbol{A}\boldsymbol{b}]=\begin{bmatrix}1&amp;1\\0&amp;0\end{bmatrix}\)</span>，<span
+class="math inline">\(\mathrm{rank}=1&lt;2\)</span>，<strong>不能控</strong>；<span
+class="math inline">\(\boldsymbol{Q}_o=\begin{bmatrix}\boldsymbol{c}^{\mathrm{T}}\\
+\boldsymbol{c}^{\mathrm{T}}\boldsymbol{A}\end{bmatrix}=\begin{bmatrix}0&amp;1\\0&amp;2\end{bmatrix}\)</span>，<span
+class="math inline">\(\mathrm{rank}=1&lt;2\)</span>，<strong>不能观测</strong>。（b）<span
+class="math inline">\(\boldsymbol{Q}_c=\begin{bmatrix}1&amp;1\\1&amp;2\end{bmatrix}\)</span>，<span
+class="math inline">\(\det=1\neq0\)</span>，<strong>能控</strong>；<span
+class="math inline">\(\boldsymbol{Q}_o=\begin{bmatrix}1&amp;-1\\1&amp;-2\end{bmatrix}\)</span>，<span
+class="math inline">\(\det=-1\neq0\)</span>，<strong>能观测</strong>。</p>
+<p><strong>4.2</strong>　证明：若 <span
+class="math inline">\((\boldsymbol{A},\boldsymbol{B})\)</span>
+能控，则对任意非奇异矩阵 <span
+class="math inline">\(\boldsymbol{P}\)</span>，<span
+class="math inline">\((\boldsymbol{P}^{-1}\boldsymbol{A}\boldsymbol{P},\boldsymbol{P}^{-1}\boldsymbol{B})\)</span>
+也能控。</p>
+<p><strong>解</strong>　变换后 <span
+class="math inline">\(\bar{\boldsymbol{B}}=\boldsymbol{P}^{-1}\boldsymbol{B}\)</span>、<span
+class="math inline">\(\bar{\boldsymbol{A}}=\boldsymbol{P}^{-1}\boldsymbol{A}\boldsymbol{P}\)</span>，于是
+<span class="math display">\[
+\bar{\boldsymbol{Q}}_c=\left[\bar{\boldsymbol{B}},\bar{\boldsymbol{A}}\bar{\boldsymbol{B}},\cdots\right]
+=\left[\boldsymbol{P}^{-1}\boldsymbol{B},\boldsymbol{P}^{-1}\boldsymbol{A}\boldsymbol{B},\cdots\right]=\boldsymbol{P}^{-1}\boldsymbol{Q}_c
+.
+\]</span> 左乘非奇异矩阵不改变秩，故 <span
+class="math inline">\(\mathrm{rank}\bar{\boldsymbol{Q}}_c=\mathrm{rank}\boldsymbol{Q}_c=n\)</span>，能控性不变。</p>
+<p><strong>4.3</strong>　设 <span
+class="math inline">\(\boldsymbol{A}=\begin{bmatrix}\lambda &amp; 1\\ 0
+&amp; \lambda\end{bmatrix}\)</span>。证明：取 <span
+class="math inline">\(\boldsymbol{b}=\begin{bmatrix}0\\1\end{bmatrix}\)</span>
+时系统能控，而取 <span
+class="math inline">\(\boldsymbol{b}=\begin{bmatrix}1\\0\end{bmatrix}\)</span>
+时系统不能控；并说明不能控模态的物理含义（提示：计算能控性矩阵，或考察
+<span
+class="math inline">\((\lambda\boldsymbol{I}-\boldsymbol{A})\)</span> 与
+<span class="math inline">\(\boldsymbol{b}\)</span> 的关系）。</p>
+<p><strong>解</strong>　（i）<span
+class="math inline">\(\boldsymbol{b}=[0,1]^{\mathrm{T}}\)</span>：<span
+class="math inline">\(\boldsymbol{Q}_c=\begin{bmatrix}0&amp;1\\1&amp;\lambda\end{bmatrix}\)</span>，<span
+class="math inline">\(\det=-1\neq0\)</span>，能控。（ii）<span
+class="math inline">\(\boldsymbol{b}=[1,0]^{\mathrm{T}}\)</span>：<span
+class="math inline">\(\boldsymbol{Q}_c=\begin{bmatrix}1&amp;\lambda\\0&amp;0\end{bmatrix}\)</span>，秩为
+1，不能控。物理含义：<span
+class="math inline">\(\boldsymbol{b}=[1,0]^{\mathrm{T}}\)</span>
+时输入只作用于第一个分量，而 <span class="math inline">\(x_2\)</span>
+满足 <span class="math inline">\(\dot x_2=\lambda
+x_2\)</span>，与输入完全无关，是一个“自演化”的模态；它对应的左特征向量
+<span class="math inline">\([0,1]\)</span> 与 <span
+class="math inline">\(\boldsymbol{b}\)</span> 正交，故由 PBH
+判据立即可知不能控。<span
+class="math inline">\(\boldsymbol{b}=[0,1]^{\mathrm{T}}\)</span>
+时输入先驱动 <span class="math inline">\(x_2\)</span>，再经耦合项 <span
+class="math inline">\(x_2\to x_1\)</span> 影响 <span
+class="math inline">\(x_1\)</span>，两个方向都可到达。</p>
+<p><strong>4.4</strong>　用 PBH 判据证明：单输入系统 <span
+class="math inline">\((\boldsymbol{A},\boldsymbol{b})\)</span>
+能控的充要条件是 <span class="math inline">\(\boldsymbol{A}\)</span>
+的任一左特征向量不与 <span class="math inline">\(\boldsymbol{b}\)</span>
+正交。</p>
+<p><strong>解</strong>　PBH 判据：<span
+class="math inline">\((\boldsymbol{A},\boldsymbol{b})\)</span> 能控
+<span class="math inline">\(\Longleftrightarrow\)</span> 对任意 <span
+class="math inline">\(s\)</span>，<span
+class="math inline">\(\mathrm{rank}[s\boldsymbol{I}-\boldsymbol{A},\
+\boldsymbol{b}]=n\)</span>。若存在左特征向量 <span
+class="math inline">\(\boldsymbol{w}^{\mathrm{T}}\boldsymbol{A}=\lambda\boldsymbol{w}^{\mathrm{T}}\)</span>
+且 <span
+class="math inline">\(\boldsymbol{w}^{\mathrm{T}}\boldsymbol{b}=0\)</span>，则
+<span
+class="math inline">\(\boldsymbol{w}^{\mathrm{T}}[\lambda\boldsymbol{I}-\boldsymbol{A},\
+\boldsymbol{b}]=[0,\ 0]\)</span>，秩降为 <span
+class="math inline">\(n-1\)</span>；反之，若某 <span
+class="math inline">\(s_0\)</span> 处秩不足，则存在非零 <span
+class="math inline">\(\boldsymbol{w}^{\mathrm{T}}\)</span> 使 <span
+class="math inline">\(\boldsymbol{w}^{\mathrm{T}}(s_0\boldsymbol{I}-\boldsymbol{A})=0\)</span>、<span
+class="math inline">\(\boldsymbol{w}^{\mathrm{T}}\boldsymbol{b}=0\)</span>，即
+<span class="math inline">\(\boldsymbol{w}\)</span> 是左特征向量且与
+<span class="math inline">\(\boldsymbol{b}\)</span>
+正交。两种情况一一对应，故命题成立。</p>
+<p><strong>4.5</strong>　设 <span
+class="math inline">\(\boldsymbol{A}=\begin{bmatrix}0 &amp; 1 &amp; 0\\
+0 &amp; 0 &amp; 1\\ 0 &amp; 0 &amp; 0\end{bmatrix}\)</span>，<span
+class="math inline">\(\boldsymbol{b}=\begin{bmatrix}0\\0\\1\end{bmatrix}\)</span>。求能控性指数
+<span class="math inline">\(\mu\)</span>，并验证 <span
+class="math inline">\(\mu=n=3\)</span>。</p>
+<p><strong>解</strong>　<span
+class="math inline">\(\boldsymbol{A}\)</span> 为三阶幂零阵，<span
+class="math inline">\(\boldsymbol{b}=[0,0,1]^{\mathrm{T}}\)</span>。<span
+class="math inline">\(\boldsymbol{A}\boldsymbol{b}=[0,1,0]^{\mathrm{T}}\)</span>，<span
+class="math inline">\(\boldsymbol{A}^2\boldsymbol{b}=[1,0,0]^{\mathrm{T}}\)</span>，三者线性无关，<span
+class="math inline">\(\boldsymbol{Q}_c=\boldsymbol{I}\)</span>（列置换），秩为
+3，故 <span class="math inline">\(\mu=3=n\)</span>。</p>
+<p><strong>4.6</strong>　证明：系统的能控性指数 <span
+class="math inline">\(\mu\)</span> 满足 <span
+class="math inline">\(\mu\ge n/p\)</span>，其中 <span
+class="math inline">\(p\)</span> 为输入维数。</p>
+<p><strong>解</strong>　<span
+class="math inline">\(\boldsymbol{Q}_c=[\boldsymbol{B},\boldsymbol{A}\boldsymbol{B},\cdots,\boldsymbol{A}^{n-1}\boldsymbol{B}]\)</span>
+共有 <span class="math inline">\(n\)</span> 列、每个块 <span
+class="math inline">\(\boldsymbol{A}^{i}\boldsymbol{B}\)</span> 有 <span
+class="math inline">\(p\)</span> 列。若 <span
+class="math inline">\(\mu\)</span> 为能控性指数，则 <span
+class="math inline">\(\boldsymbol{A}^{\mu}\boldsymbol{B}\)</span>
+的列可由前 <span class="math inline">\(\mu\)</span> 个块线性表出，故
+<span class="math inline">\(\boldsymbol{Q}_c\)</span> 的秩不超过 <span
+class="math inline">\(\mu p\)</span>。能控要求秩为 <span
+class="math inline">\(n\)</span>，于是 <span
+class="math inline">\(n\le\mu p\)</span>，即 <span
+class="math inline">\(\mu\ge n/p\)</span>。</p>
+<p><strong>4.7</strong>　对例 4.9
+的无阻尼振子，求使离散化系统失去能控性的全部采样周期 <span
+class="math inline">\(T\)</span>。</p>
+<p><strong>解</strong>　无阻尼振子 <span
+class="math inline">\(\boldsymbol{A}=\begin{bmatrix}0&amp;1\\-\omega^2&amp;0\end{bmatrix}\)</span>，<span
+class="math inline">\(\mathrm{e}^{\boldsymbol{A}T}=\begin{bmatrix}\cos\omega
+T&amp;\frac{1}{\omega}\sin\omega T\\-\omega\sin\omega T&amp;\cos\omega
+T\end{bmatrix}\)</span>， <span class="math display">\[
+\boldsymbol{H}=\int_0^T\mathrm{e}^{\boldsymbol{A}\tau}\boldsymbol{b}\,\mathrm{d}\tau
+=\begin{bmatrix}\dfrac{1-\cos\omega T}{\omega^2}\\ \dfrac{\sin\omega
+T}{\omega}\end{bmatrix}.
+\]</span> 当 <span class="math inline">\(\sin\omega T=0\)</span> 即
+<span class="math inline">\(T=k\pi/\omega\)</span>（<span
+class="math inline">\(k=1,2,\cdots\)</span>）时，<span
+class="math inline">\(\boldsymbol{H}\)</span> 与 <span
+class="math inline">\(\boldsymbol{G}\boldsymbol{H}\)</span> 共线（<span
+class="math inline">\(\boldsymbol{G}=\pm\boldsymbol{I}\)</span>），<span
+class="math inline">\([\boldsymbol{H},\boldsymbol{G}\boldsymbol{H}]\)</span>
+降秩，系统失去能控性。物理上，此时采样点恰好落在振子运动的“换向点”，一个周期内的输入效果相互抵消。</p>
+<p><strong>4.8</strong>　设 <span
+class="math inline">\(\boldsymbol{A}=\begin{bmatrix}1 &amp; 0 &amp; 0\\
+0 &amp; 2 &amp; 0\\ 0 &amp; 0 &amp; 3\end{bmatrix}\)</span>，<span
+class="math inline">\(\boldsymbol{b}=\begin{bmatrix}1\\1\\0\end{bmatrix}\)</span>，<span
+class="math inline">\(\boldsymbol{c}^{\mathrm{T}}=\begin{bmatrix}1 &amp;
+0 &amp;
+1\end{bmatrix}\)</span>。求系统的规范分解，并写出其传递函数。</p>
+<p><strong>解</strong>　<span
+class="math inline">\(\boldsymbol{A}=\mathrm{diag}\{1,2,3\}\)</span>，<span
+class="math inline">\(\boldsymbol{b}=[1,1,0]^{\mathrm{T}}\)</span>，<span
+class="math inline">\(\boldsymbol{c}^{\mathrm{T}}=[1,0,1]\)</span>。能控性矩阵的列张成
+<span
+class="math inline">\(\mathrm{span}\{[1,1,0],[1,2,0],[1,4,0]\}\)</span>，秩为
+2，故 <span class="math inline">\(x_3\)</span>（<span
+class="math inline">\(\lambda=3\)</span>）不能控；能观测性矩阵的行张成
+<span
+class="math inline">\(\mathrm{span}\{[1,0,1],[1,0,3],[1,0,9]\}\)</span>，秩为
+2，故 <span class="math inline">\(x_2\)</span>（<span
+class="math inline">\(\lambda=2\)</span>）不能观测。规范分解的四部分为：能控能观——<span
+class="math inline">\(x_1\)</span>（<span
+class="math inline">\(\lambda=1\)</span>）；能控不能观——<span
+class="math inline">\(x_2\)</span>；不能控能观——<span
+class="math inline">\(x_3\)</span>；不能控不能观——无。传递函数只由能控能观部分决定：
+<span class="math display">\[
+g(s)=\boldsymbol{c}^{\mathrm{T}}(s\boldsymbol{I}-\boldsymbol{A})^{-1}\boldsymbol{b}=\frac{1}{s-1}.
+\]</span></p>
+<p><strong>4.9</strong>　证明定理 4.16（规范分解定理）。</p>
+<p><strong>解</strong>　证明思路：设能控子空间为 <span
+class="math inline">\(\mathcal{X}_c=\mathrm{span}\{\boldsymbol{B},\boldsymbol{A}\boldsymbol{B},\cdots\}\)</span>，取基
+<span class="math inline">\(\boldsymbol{P}=[\boldsymbol{P}_c,\
+\boldsymbol{P}_{\bar c}]\)</span>，其中前 <span
+class="math inline">\(r\)</span> 列张成 <span
+class="math inline">\(\mathcal{X}_c\)</span>。由 <span
+class="math inline">\(\mathcal{X}_c\)</span> 的 <span
+class="math inline">\(\boldsymbol{A}\)</span>-不变性与 <span
+class="math inline">\(\mathrm{Im}\boldsymbol{B}\subset\mathcal{X}_c\)</span>，得
+<span class="math display">\[
+\boldsymbol{P}^{-1}\boldsymbol{A}\boldsymbol{P}=\begin{bmatrix}\boldsymbol{A}_{11}&amp;\boldsymbol{A}_{12}\\
+\boldsymbol{0}&amp;\boldsymbol{A}_{22}\end{bmatrix},\qquad
+\boldsymbol{P}^{-1}\boldsymbol{B}=\begin{bmatrix}\boldsymbol{B}_1\\
+\boldsymbol{0}\end{bmatrix}.
+\]</span> 对能观测性同理可得另一组分解。反复施加，即得四个子系统；由于
+<span class="math inline">\(\boldsymbol{C}\)</span>
+在不能观部分为零、<span class="math inline">\(\boldsymbol{B}\)</span>
+在不能控部分为零，传递函数只保留“能控且能观”的块，即式（4.38）。</p>
+<p><strong>4.10</strong>　（MATLAB 练习）用
+<code>ctrb</code>、<code>obsv</code> 求例 4.1
+系统的能控性矩阵与能观测性矩阵的秩，用 <code>minreal</code>
+求其最小实现，并解释结果与规范分解定理的关系。</p>
+<p><strong>解</strong>　参考步骤：<code>rank(ctrb(A,B))</code>、<code>rank(obsv(A,C))</code>
+判断能控能观；<code>sysr=minreal(sys)</code>
+得最小实现并观察阶数下降；用 <code>ss2ss</code> 或 <code>minreal</code>
+前后的传递函数对比，验证规范分解定理：<span
+class="math inline">\(g(s)\)</span>
+只由能控能观子系统决定，被“约去”的部分正对应不能控或不能观的模态。</p>
+</body>
+</html>

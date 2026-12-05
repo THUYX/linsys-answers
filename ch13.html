@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第13章 习题详解</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+<style>
+body{max-width:860px;margin:0 auto;padding:0 1.1em 3em;
+font-family:"Songti SC","SimSun","Noto Serif CJK SC",serif;
+line-height:1.8;color:#1a1a1a;background:#fdfdfb}
+.nav{position:sticky;top:0;background:#1F4E79;color:#fff;padding:.55em 1em;
+margin:0 -1.1em 1.2em;font-size:.92em;display:flex;gap:1em;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;opacity:.92}
+.nav a:hover{opacity:1;text-decoration:underline}
+h1{font-size:1.55em;border-bottom:2px solid #1F4E79;padding-bottom:.35em;margin-top:.6em}
+h2{font-size:1.15em;margin-top:1.8em;color:#1F4E79}
+strong{color:#111}
+p{margin:.55em 0;text-align:justify}
+code{background:#eef2f7;padding:.08em .35em;border-radius:3px;font-size:.92em}
+table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #ccc;padding:.3em .6em}
+.meta{color:#666;font-size:.88em;margin-top:2.4em;border-top:1px dashed #ccc;padding-top:.8em}
+@media (max-width:600px){body{font-size:15px}h1{font-size:1.3em}}
+</style></head>
+<body><div class="nav"><a href="ch12.html">← 上一章</a><a href="index.html">目录</a><span>下一章 →</span><span style="margin-left:auto">线性系统理论 · 习题详解</span></div>
+<header id="title-block-header">
+<h1 class="title">第13章 习题详解</h1>
+</header>
+<h1
+id="第十三章-线性系统理论的现代进展">第十三章　线性系统理论的现代进展</h1>
+<h2 id="习题十三">习题十三</h2>
+<p><strong>13.1</strong>　叙述小增益定理，并用它说明“为什么模型误差的增益必须小于回路增益的倒数”。</p>
+<p><strong>解</strong>　<strong>小增益定理</strong>：设两个稳定系统的
+<span class="math inline">\(H_{\infty}\)</span> 范数分别为 <span
+class="math inline">\(\gamma_1\)</span>、<span
+class="math inline">\(\gamma_2\)</span>，若 <span
+class="math inline">\(\gamma_1\gamma_2&lt;1\)</span>，则它们的反馈联接内部稳定。用它解释模型误差：把“标称模型
++ 误差 <span
+class="math inline">\(\Delta(s)\)</span>”看成两个系统的反馈联接，若
+<span
+class="math inline">\(\|\Delta\|_{\infty}&lt;1/\|\boldsymbol{T}\|_{\infty}\)</span>（<span
+class="math inline">\(\boldsymbol{T}\)</span>
+为标称闭环的互补灵敏度），则摄动后闭环仍稳定。也就是说，<strong>模型误差的增益必须小于“回路增益的倒数”</strong>，否则误差会把闭环“推”到不稳定。</p>
+<p><strong>13.2</strong>　写出 <span
+class="math inline">\(H_{\infty}\)</span> 范数的定义，并计算 <span
+class="math inline">\(\boldsymbol{G}(s)=\dfrac{1}{s+1}\)</span> 的 <span
+class="math inline">\(H_{\infty}\)</span> 范数。</p>
+<p><strong>解</strong>　<span class="math inline">\(H_{\infty}\)</span>
+范数定义为 <span
+class="math inline">\(\|\boldsymbol{G}\|_{\infty}=\sup_{\omega}\bar{\sigma}\left[\boldsymbol{G}(\mathrm{j}\omega)\right]\)</span>。对
+<span class="math inline">\(g(s)=\dfrac{1}{s+1}\)</span>， <span
+class="math display">\[
+\left|g(\mathrm{j}\omega)\right|=\frac{1}{\sqrt{1+\omega^2}}\le1,
+\]</span> 且在 <span class="math inline">\(\omega=0\)</span> 处取到
+<span class="math inline">\(1\)</span>，故 <span
+class="math inline">\(\|g\|_{\infty}=1\)</span>。直观上，<span
+class="math inline">\(H_{\infty}\)</span>
+范数是“系统对正弦输入的最大放大倍数”，一阶惯性环节的直流增益为
+1、高频衰减，故最大放大倍数为 1。</p>
+<p><strong>13.3</strong>　把“<span
+class="math inline">\(\boldsymbol{A}\)</span> 稳定“写成 LMI
+形式，并说明决策变量是什么。</p>
+<p><strong>解</strong>　“<span
+class="math inline">\(\boldsymbol{A}\)</span>
+稳定”等价于存在对称正定矩阵 <span
+class="math inline">\(\boldsymbol{P}\)</span> 使 <span
+class="math display">\[
+\boldsymbol{A}^{\mathrm{T}}\boldsymbol{P}+\boldsymbol{P}\boldsymbol{A}\prec\boldsymbol{0},\qquad
+\boldsymbol{P}\succ\boldsymbol{0}.
+\]</span> 这是一个以 <span class="math inline">\(\boldsymbol{P}\)</span>
+的元素为决策变量的 LMI（两项都是 <span
+class="math inline">\(\boldsymbol{P}\)</span>
+的线性函数，约束是矩阵负定/正定）。决策变量是 <span
+class="math inline">\(\boldsymbol{P}\)</span> 的 <span
+class="math inline">\(n(n+1)/2\)</span> 个独立元素；求解可用内点法（如
+MATLAB 的
+<code>LMI Lab</code>、<code>YALMIP</code>+<code>SDPT3</code>）。</p>
+<p><strong>13.4</strong>　说明：为什么“采样点之间”的行为可能被离散模型“隐藏”？举一个具体例子。</p>
+<p><strong>解</strong>　离散模型只描述采样时刻的状态，采样点之间的行为由连续动态决定，因此可能“隐藏”振荡。例：<span
+class="math inline">\(\dot x=\omega x\)</span> 型系统在 <span
+class="math inline">\(T=2\pi/\omega\)</span> 采样时，<span
+class="math inline">\(\boldsymbol{G}=\mathrm{e}^{\omega
+T}=1\)</span>，离散模型看起来“静止”，但连续系统在采样间隔内可能剧烈变化；更典型的是
+<span class="math inline">\(T=\pi/\omega\)</span> 时 <span
+class="math inline">\(\boldsymbol{G}=-1\)</span>，离散模型显示“每步变号”，却掩盖了期间的正弦振荡。工程上通过提高采样率、加抗混叠滤波或采用“采样间行为”分析来避免。</p>
+<p><strong>13.5</strong>　简述子空间辨识的基本步骤（Hankel 矩阵、QR
+分解、奇异值分解），并说明“系统阶数”如何从奇异值中确定。</p>
+<p><strong>解</strong>　子空间辨识的步骤：（1）用输入输出数据构造 Hankel
+矩阵（分“过去”“未来”块）；（2）作斜投影消去输入的直接影响，得到状态序列的估计；（3）对投影矩阵作
+SVD，非零奇异值的个数即系统阶数，前 <span
+class="math inline">\(n\)</span>
+个左奇异向量张成扩展能观测矩阵；（4）由移位不变性解出 <span
+class="math inline">\(\boldsymbol{A}\)</span>，再由最小二乘解出 <span
+class="math inline">\(\boldsymbol{B}\)</span>、<span
+class="math inline">\(\boldsymbol{C}\)</span>、<span
+class="math inline">\(\boldsymbol{D}\)</span>。阶数的确定依赖奇异值的“断崖”：若奇异值缓慢衰减，说明噪声大或模型阶数不明确，需结合
+AIC/BIC 或交叉验证。</p>
+<p><strong>13.6</strong>　阅读一篇关于数据驱动控制的综述（如 Markovsky
+与 Dörfler 的 <em>Behavioral systems theory in data-driven
+analysis</em>），写一篇 800 字左右的读书报告，说明它与本书第 4、7
+章的联系。</p>
+<p><strong>解</strong>　（读书报告要点）该综述从“行为系统”的视角统一了数据驱动控制：一段持续激励的轨迹包含了系统的全部行为信息，任何满足该轨迹的行为都可由其线性组合表示（Willems
+基本引理）。这与第 4 章的“能控性—能观测性”、第 7
+章的“最优控制”都有联系：一方面，“持续激励”条件本质上要求输入足够“丰富”，与能控性中“输入能激发所有模态”同源；另一方面，数据驱动的
+LQR 可以用一段轨迹直接构造代价矩阵与约束，而不必先辨识 <span
+class="math inline">\(\boldsymbol{A}\)</span>、<span
+class="math inline">\(\boldsymbol{B}\)</span>，这说明第 7
+章的黎卡提方程在“数据充分”时可以被“数据直接”替代。报告应指出：数据驱动方法的优势在于绕过建模，局限在于对噪声、激励条件与数据量的要求较高。</p>
+</body>
+</html>

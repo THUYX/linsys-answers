@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第3章 习题详解</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+<style>
+body{max-width:860px;margin:0 auto;padding:0 1.1em 3em;
+font-family:"Songti SC","SimSun","Noto Serif CJK SC",serif;
+line-height:1.8;color:#1a1a1a;background:#fdfdfb}
+.nav{position:sticky;top:0;background:#1F4E79;color:#fff;padding:.55em 1em;
+margin:0 -1.1em 1.2em;font-size:.92em;display:flex;gap:1em;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;opacity:.92}
+.nav a:hover{opacity:1;text-decoration:underline}
+h1{font-size:1.55em;border-bottom:2px solid #1F4E79;padding-bottom:.35em;margin-top:.6em}
+h2{font-size:1.15em;margin-top:1.8em;color:#1F4E79}
+strong{color:#111}
+p{margin:.55em 0;text-align:justify}
+code{background:#eef2f7;padding:.08em .35em;border-radius:3px;font-size:.92em}
+table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #ccc;padding:.3em .6em}
+.meta{color:#666;font-size:.88em;margin-top:2.4em;border-top:1px dashed #ccc;padding-top:.8em}
+@media (max-width:600px){body{font-size:15px}h1{font-size:1.3em}}
+</style></head>
+<body><div class="nav"><a href="ch02.html">← 上一章</a><a href="index.html">目录</a><a href="ch04.html">下一章 →</a><span style="margin-left:auto">线性系统理论 · 习题详解</span></div>
+<header id="title-block-header">
+<h1 class="title">第3章 习题详解</h1>
+</header>
+<h1 id="第三章-线性系统的运动分析">第三章　线性系统的运动分析</h1>
+<h2 id="习题三">习题三</h2>
+<p><strong>3.1</strong>　设 <span
+class="math inline">\(\boldsymbol{A}=\begin{bmatrix}1 &amp; 2\\ 0 &amp;
+3\end{bmatrix}\)</span>，用三种方法（拉普拉斯反变换、特征结构、待定系数）求
+<span
+class="math inline">\(\mathrm{e}^{\boldsymbol{A}t}\)</span>，并比较三种方法的计算量。</p>
+<p><strong>解</strong>　<span
+class="math inline">\(\boldsymbol{A}=\begin{bmatrix}1&amp;2\\0&amp;3\end{bmatrix}\)</span>。（i）拉氏反变换：<span
+class="math inline">\((s\boldsymbol{I}-\boldsymbol{A})^{-1}=\begin{bmatrix}\frac{1}{s-1}&amp;\frac{2}{(s-1)(s-3)}\\0&amp;\frac{1}{s-3}\end{bmatrix}\)</span>，部分分式后反变换得
+<span
+class="math inline">\(\mathrm{e}^{\boldsymbol{A}t}=\begin{bmatrix}\mathrm{e}^{t}&amp;\mathrm{e}^{3t}-\mathrm{e}^{t}\\0&amp;\mathrm{e}^{3t}\end{bmatrix}\)</span>。（ii）特征结构法：<span
+class="math inline">\(\boldsymbol{A}=\boldsymbol{P}\boldsymbol{\Lambda}\boldsymbol{P}^{-1}\)</span>，<span
+class="math inline">\(\boldsymbol{\Lambda}=\mathrm{diag}\{1,3\}\)</span>，<span
+class="math inline">\(\boldsymbol{P}=\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\)</span>，同样得到上式。（iii）待定系数法：设
+<span
+class="math inline">\(\mathrm{e}^{\boldsymbol{A}t}=\alpha_0(t)\boldsymbol{I}+\alpha_1(t)\boldsymbol{A}\)</span>，由
+<span
+class="math inline">\(\mathrm{e}^{t}=\alpha_0+\alpha_1\)</span>、<span
+class="math inline">\(\mathrm{e}^{3t}=\alpha_0+3\alpha_1\)</span> 解得
+<span
+class="math inline">\(\alpha_1=(\mathrm{e}^{3t}-\mathrm{e}^{t})/2\)</span>、<span
+class="math inline">\(\alpha_0=(3\mathrm{e}^{t}-\mathrm{e}^{3t})/2\)</span>，代回即得。三者结果相同；计算量上，待定系数法只需解一个
+<span class="math inline">\(2\times2\)</span>
+线性方程组，最适合手算，特征结构法在特征值互异时最直观。</p>
+<p><strong>3.2</strong>　设 <span
+class="math inline">\(\boldsymbol{A}=\begin{bmatrix}0 &amp; 1\\ 0 &amp;
+0\end{bmatrix}\)</span>，求 <span
+class="math inline">\(\mathrm{e}^{\boldsymbol{A}t}\)</span>，并说明为什么其元素中含有
+<span class="math inline">\(t\)</span> 的一次项。</p>
+<p><strong>解</strong>　<span
+class="math inline">\(\boldsymbol{A}^2=\boldsymbol{0}\)</span>，故级数从第三项起全为零：
+<span class="math display">\[
+\mathrm{e}^{\boldsymbol{A}t}=\boldsymbol{I}+\boldsymbol{A}t=\begin{bmatrix}1&amp;t\\0&amp;1\end{bmatrix}.
+\]</span> <span class="math inline">\((1,2)\)</span> 元素出现 <span
+class="math inline">\(t\)</span> 的一次项，是因为 <span
+class="math inline">\(\boldsymbol{A}\)</span>
+是二阶幂零矩阵（约当块），其“模态”除 <span
+class="math inline">\(\mathrm{e}^{0\cdot t}=1\)</span>
+外还带有多项式因子 <span class="math inline">\(t\)</span>；一般地，<span
+class="math inline">\(k\)</span> 阶约当块会给出 <span
+class="math inline">\(t^{k-1}\)</span>
+项，这正是重特征值情形下“代数重数大于几何重数”的表现。</p>
+<p><strong>3.3</strong>　证明：对任意方阵 <span
+class="math inline">\(\boldsymbol{A}\)</span>，<span
+class="math inline">\(\mathrm{e}^{\boldsymbol{A}t}\)</span> 恒非奇异，且
+<span
+class="math inline">\(\left(\mathrm{e}^{\boldsymbol{A}t}\right)^{-1}=\mathrm{e}^{-\boldsymbol{A}t}\)</span>。（提示：利用级数定义与半群性质。）</p>
+<p><strong>解</strong>　由级数定义，<span
+class="math inline">\(\mathrm{e}^{\boldsymbol{A}t}\mathrm{e}^{-\boldsymbol{A}t}=\mathrm{e}^{\boldsymbol{A}t-\boldsymbol{A}t}=\boldsymbol{I}\)</span>（<span
+class="math inline">\(\boldsymbol{A}t\)</span> 与 <span
+class="math inline">\(-\boldsymbol{A}t\)</span>
+可交换，指数乘法定理成立），故 <span
+class="math inline">\(\mathrm{e}^{\boldsymbol{A}t}\)</span> 可逆且逆为
+<span
+class="math inline">\(\mathrm{e}^{-\boldsymbol{A}t}\)</span>。也可由
+<span
+class="math inline">\(\det\mathrm{e}^{\boldsymbol{A}t}=\mathrm{e}^{t\,\mathrm{tr}\boldsymbol{A}}\neq0\)</span>
+直接看出非奇异性。</p>
+<p><strong>3.4</strong>　设 <span
+class="math inline">\(\boldsymbol{A}=\begin{bmatrix}-1 &amp; 1 &amp; 0\\
+0 &amp; -1 &amp; 1\\ 0 &amp; 0 &amp; -1\end{bmatrix}\)</span>，求 <span
+class="math inline">\(\mathrm{e}^{\boldsymbol{A}t}\)</span>，并说明其中
+<span class="math inline">\(t^2\mathrm{e}^{-t}\)</span> 项的来源。</p>
+<p><strong>解</strong>　<span
+class="math inline">\(\boldsymbol{A}=-\boldsymbol{I}+\boldsymbol{N}\)</span>，<span
+class="math inline">\(\boldsymbol{N}\)</span> 为上移三位、满足 <span
+class="math inline">\(\boldsymbol{N}^3=\boldsymbol{0}\)</span>。由 <span
+class="math inline">\(\mathrm{e}^{-\boldsymbol{I}t}=\mathrm{e}^{-t}\boldsymbol{I}\)</span>
+与 <span
+class="math inline">\(\mathrm{e}^{\boldsymbol{N}t}=\boldsymbol{I}+\boldsymbol{N}t+\frac{1}{2}\boldsymbol{N}^2t^2\)</span>
+相乘得 <span class="math display">\[
+\mathrm{e}^{\boldsymbol{A}t}=\mathrm{e}^{-t}\begin{bmatrix}1&amp;t&amp;t^2/2\\0&amp;1&amp;t\\0&amp;0&amp;1\end{bmatrix}.
+\]</span> <span class="math inline">\(t^2\mathrm{e}^{-t}\)</span> 项来自
+<span class="math inline">\(\boldsymbol{N}^2\)</span>：它连接第 1 行与第
+3
+列，表示“输入的二次积分”越过两个约当块；约当块阶数越高，多项式因子次数越高。</p>
+<p><strong>3.5</strong>　设系统为 <span
+class="math inline">\(\dot{\boldsymbol{x}}=\begin{bmatrix}0 &amp; 1\\ -1
+&amp;
+0\end{bmatrix}\boldsymbol{x}+\begin{bmatrix}0\\1\end{bmatrix}u\)</span>，<span
+class="math inline">\(\boldsymbol{x}(0)=\boldsymbol{0}\)</span>，<span
+class="math inline">\(u(t)=\sin t\)</span>。求 <span
+class="math inline">\(\boldsymbol{x}(t)\)</span>，并解释为什么响应的幅度随时间线性增长（提示：输入频率与系统自然频率相同，发生共振）。</p>
+<p><strong>解</strong>　<span
+class="math inline">\(\boldsymbol{\Phi}(t)=\begin{bmatrix}\cos
+t&amp;\sin t\\-\sin t&amp;\cos t\end{bmatrix}\)</span>。零初态响应为
+<span class="math display">\[
+\boldsymbol{x}(t)=\int_0^t\boldsymbol{\Phi}(t-\tau)\boldsymbol{b}\sin\tau\,\mathrm{d}\tau
+=\frac{1}{2}\begin{bmatrix}\sin t-t\cos t\\ t\sin t\end{bmatrix}.
+\]</span> 当输入频率（<span
+class="math inline">\(\omega=1\)</span>）与自然频率（<span
+class="math inline">\(\omega_n=1\)</span>）相等时发生共振：非齐次方程的特解含
+<span class="math inline">\(t\cos t\)</span>、<span
+class="math inline">\(t\sin t\)</span> 项，幅度随 <span
+class="math inline">\(t\)</span>
+线性增长，直到非线性或饱和使模型失效。一般地，当 <span
+class="math inline">\(\omega\neq\omega_n\)</span> 时响应有界；<span
+class="math inline">\(\omega=\omega_n\)</span> 时出现“长期项”。</p>
+<p><strong>3.6</strong>　证明状态转移矩阵的刘维尔公式（3.16）。（提示：利用
+<span
+class="math inline">\(\mathrm{det}\,\boldsymbol{\Phi}(t,t_0)\)</span>
+的导数公式 <span
+class="math inline">\(\frac{\mathrm{d}}{\mathrm{d}t}\mathrm{det}\,\boldsymbol{X}=\mathrm{det}\,\boldsymbol{X}\cdot\mathrm{tr}\left(\boldsymbol{X}^{-1}\dot{\boldsymbol{X}}\right)\)</span>。）</p>
+<p><strong>解</strong>　设 <span
+class="math inline">\(\boldsymbol{X}(t)=\boldsymbol{\Phi}(t,t_0)\)</span>
+满足 <span
+class="math inline">\(\dot{\boldsymbol{X}}=\boldsymbol{A}(t)\boldsymbol{X}\)</span>、<span
+class="math inline">\(\boldsymbol{X}(t_0)=\boldsymbol{I}\)</span>。由
+<span
+class="math inline">\(\frac{\mathrm{d}}{\mathrm{d}t}\det\boldsymbol{X}=\det\boldsymbol{X}\cdot\mathrm{tr}\left(\boldsymbol{X}^{-1}\dot{\boldsymbol{X}}\right)=\det\boldsymbol{X}\cdot\mathrm{tr}\boldsymbol{A}(t)\)</span>，两边积分并用
+<span class="math inline">\(\det\boldsymbol{X}(t_0)=1\)</span>，得 <span
+class="math display">\[
+\det\boldsymbol{\Phi}(t,t_0)=\exp\left(\int_{t_0}^{t}\mathrm{tr}\boldsymbol{A}(\tau)\,\mathrm{d}\tau\right).
+\]</span> 对时不变系统即为 <span
+class="math inline">\(\det\mathrm{e}^{\boldsymbol{A}t}=\mathrm{e}^{t\,\mathrm{tr}\boldsymbol{A}}\)</span>。</p>
+<p><strong>3.7</strong>　对系统 <span
+class="math inline">\(\dot{x}_1=x_2\)</span>，<span
+class="math inline">\(\dot{x}_2=-2x_1-3x_2\)</span>，求其脉冲响应矩阵（单输入单输出），并画出（或用
+MATLAB 绘出）其波形。</p>
+<p><strong>解</strong>　<span
+class="math inline">\(g(s)=\dfrac{1}{s^2+3s+2}=\dfrac{1}{(s+1)(s+2)}=\dfrac{1}{s+1}-\dfrac{1}{s+2}\)</span>，故脉冲响应为
+<span
+class="math inline">\(h(t)=\mathrm{e}^{-t}-\mathrm{e}^{-2t}\)</span>（<span
+class="math inline">\(t\ge0\)</span>）。其波形从 0 起升，约在 <span
+class="math inline">\(t=\ln2\)</span>
+处达峰，随后单调衰减；两个极点相差一倍，故表现为“快模态先衰、慢模态拖尾”。</p>
+<p><strong>3.8</strong>　设 <span
+class="math inline">\(\boldsymbol{A}=\begin{bmatrix}0 &amp; 1\\ -4 &amp;
+0\end{bmatrix}\)</span>，取采样周期 <span
+class="math inline">\(T=1\)</span>，求零阶保持离散化后的 <span
+class="math inline">\(\boldsymbol{G}\)</span>、<span
+class="math inline">\(\boldsymbol{H}\)</span>，并验证 <span
+class="math inline">\(\boldsymbol{G}\)</span> 的特征值为 <span
+class="math inline">\(\mathrm{e}^{\pm\mathrm{j}2T}\)</span>。</p>
+<p><strong>解</strong>　<span
+class="math inline">\(\mathrm{e}^{\boldsymbol{A}t}=\begin{bmatrix}\cos2t&amp;\frac{1}{2}\sin2t\\-2\sin2t&amp;\cos2t\end{bmatrix}\)</span>，取
+<span class="math inline">\(t=T=1\)</span> 得 <span
+class="math inline">\(\boldsymbol{G}=\begin{bmatrix}\cos2&amp;\frac{1}{2}\sin2\\-2\sin2&amp;\cos2\end{bmatrix}\)</span>。其特征值为
+<span
+class="math inline">\(\cos2\pm\mathrm{j}\sin2=\mathrm{e}^{\pm\mathrm{j}2}\)</span>，即连续特征值
+<span class="math inline">\(\pm\mathrm{j}2\)</span> 的采样映射。<span
+class="math inline">\(\boldsymbol{H}=\int_0^1\mathrm{e}^{\boldsymbol{A}\tau}\boldsymbol{b}\,\mathrm{d}\tau=\begin{bmatrix}(1-\cos2)/4\\
+\frac{1}{2}\sin2\end{bmatrix}\)</span>。</p>
+<p><strong>3.9</strong>　对题 3.8 的离散系统，取 <span
+class="math inline">\(T=\pi/2\)</span>，求 <span
+class="math inline">\(\boldsymbol{G}\)</span>、<span
+class="math inline">\(\boldsymbol{H}\)</span>，并说明此时系统为何不能控（提示：计算
+<span
+class="math inline">\(\mathrm{rank}[\boldsymbol{H},\boldsymbol{G}\boldsymbol{H}]\)</span>）。</p>
+<p><strong>解</strong>　<span class="math inline">\(T=\pi/2\)</span> 时
+<span class="math inline">\(2T=\pi\)</span>，<span
+class="math inline">\(\boldsymbol{G}=\begin{bmatrix}-1&amp;0\\0&amp;-1\end{bmatrix}\)</span>，
+<span class="math display">\[
+\boldsymbol{H}=\int_0^{\pi/2}\begin{bmatrix}\frac{1}{2}\sin2\tau\\
+\cos2\tau\end{bmatrix}\mathrm{d}\tau=\begin{bmatrix}1/4\\0\end{bmatrix},
+\]</span> 于是 <span class="math inline">\([\boldsymbol{H},\
+\boldsymbol{G}\boldsymbol{H}]=\begin{bmatrix}1/4&amp;-1/4\\0&amp;0\end{bmatrix}\)</span>，秩为
+1 <span
+class="math inline">\(&lt;2\)</span>，系统不能控。原因：采样周期恰为该振子周期的一半，输入在一个采样周期内的“净效果”只作用于第一个状态方向，两个采样点上的作用恰好相互抵消（<span
+class="math inline">\(\pm1/4\)</span>），第二个状态方向得不到独立驱动。这说明<strong>采样可能破坏能控性</strong>，采样周期的选择必须避开系统的固有周期。</p>
+<p><strong>3.10</strong>　（MATLAB 练习）对第 2.2.3
+节的直流电动机模型，取 <span class="math inline">\(R_a=1\)</span>、<span
+class="math inline">\(L_a=0.01\)</span>、<span
+class="math inline">\(C_e=C_m=0.1\)</span>、<span
+class="math inline">\(J=0.02\)</span>、<span
+class="math inline">\(f=0.002\)</span>，用 <code>expm</code> 计算 <span
+class="math inline">\(\mathrm{e}^{\boldsymbol{A}t}\)</span>，用
+<code>step</code> 求阶跃响应，用 <code>c2d</code> 求 <span
+class="math inline">\(T=0.01\)</span>
+的离散模型，并比较连续与离散响应的差别。</p>
+<p><strong>解</strong>　参考步骤：<code>sys=ss(A,B,C,D);</code> 用
+<code>expm(A*t)</code> 绘制状态转移矩阵元素；<code>step(sys)</code>
+观察阶跃响应（电枢电压阶跃下转速的建立过程）；<code>c2d(sys,0.01,'zoh')</code>
+得离散模型；比较连续与离散阶跃响应的采样值，可见 <span
+class="math inline">\(T=0.01\)</span> s 时二者几乎重合（因为 <span
+class="math inline">\(T\)</span> 远小于机械时间常数 1.66 s），但若取
+<span class="math inline">\(T=1\)</span>
+s，离散响应会明显偏离连续响应，甚至因采样混叠而失真。</p>
+</body>
+</html>

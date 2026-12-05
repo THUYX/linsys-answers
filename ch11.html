@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第11章 习题详解</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+<style>
+body{max-width:860px;margin:0 auto;padding:0 1.1em 3em;
+font-family:"Songti SC","SimSun","Noto Serif CJK SC",serif;
+line-height:1.8;color:#1a1a1a;background:#fdfdfb}
+.nav{position:sticky;top:0;background:#1F4E79;color:#fff;padding:.55em 1em;
+margin:0 -1.1em 1.2em;font-size:.92em;display:flex;gap:1em;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;opacity:.92}
+.nav a:hover{opacity:1;text-decoration:underline}
+h1{font-size:1.55em;border-bottom:2px solid #1F4E79;padding-bottom:.35em;margin-top:.6em}
+h2{font-size:1.15em;margin-top:1.8em;color:#1F4E79}
+strong{color:#111}
+p{margin:.55em 0;text-align:justify}
+code{background:#eef2f7;padding:.08em .35em;border-radius:3px;font-size:.92em}
+table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #ccc;padding:.3em .6em}
+.meta{color:#666;font-size:.88em;margin-top:2.4em;border-top:1px dashed #ccc;padding-top:.8em}
+@media (max-width:600px){body{font-size:15px}h1{font-size:1.3em}}
+</style></head>
+<body><div class="nav"><a href="ch10.html">← 上一章</a><a href="index.html">目录</a><a href="ch12.html">下一章 →</a><span style="margin-left:auto">线性系统理论 · 习题详解</span></div>
+<header id="title-block-header">
+<h1 class="title">第11章 习题详解</h1>
+</header>
+<h1
+id="第十一章-多项式矩阵描述与复频率域分析">第十一章　多项式矩阵描述与复频率域分析</h1>
+<h2 id="习题十一">习题十一</h2>
+<p><strong>11.1</strong>　写出系统 <span
+class="math inline">\(\dot{\boldsymbol{x}}=\begin{bmatrix}0 &amp; 1\\ -2
+&amp;
+-3\end{bmatrix}\boldsymbol{x}+\begin{bmatrix}0\\1\end{bmatrix}u\)</span>、<span
+class="math inline">\(y=\begin{bmatrix}1 &amp;
+0\end{bmatrix}\boldsymbol{x}\)</span> 的 PMD
+与系统矩阵，并验证式（11.8）。</p>
+<p><strong>解</strong>　系统为 <span
+class="math inline">\(\dot{\boldsymbol{x}}=\boldsymbol{A}\boldsymbol{x}+\boldsymbol{b}u\)</span>、<span
+class="math inline">\(y=\boldsymbol{c}^{\mathrm{T}}\boldsymbol{x}\)</span>，取
+<span class="math display">\[
+\boldsymbol{P}(s)=s\boldsymbol{I}-\boldsymbol{A}=\begin{bmatrix}s&amp;-1\\2&amp;s+3\end{bmatrix},\quad
+\boldsymbol{Q}(s)=\boldsymbol{b}=\begin{bmatrix}0\\1\end{bmatrix},\quad
+\boldsymbol{R}(s)=\boldsymbol{c}^{\mathrm{T}}=\begin{bmatrix}1&amp;0\end{bmatrix},\quad
+\boldsymbol{W}(s)=0 .
+\]</span> 系统矩阵为 <span class="math display">\[
+\boldsymbol{P}_{sys}(s)=\begin{bmatrix}s&amp;-1&amp;0\\2&amp;s+3&amp;-1\\1&amp;0&amp;0\end{bmatrix}.
+\]</span> 直接计算 <span
+class="math inline">\(\det\boldsymbol{P}_{sys}=1\)</span>；另一方面
+<span
+class="math inline">\(\det(s\boldsymbol{I}-\boldsymbol{A})=s^2+3s+2\)</span>，而
+<span class="math inline">\(g(s)=\dfrac{1}{s^2+3s+2}\)</span>，故 <span
+class="math inline">\(\det(s\boldsymbol{I}-\boldsymbol{A})\cdot
+g(s)=1\)</span>，与式（11.8）一致。</p>
+<p><strong>11.2</strong>　用互质性判据判断题 11.1
+的系统是否完全能控、完全能观测。</p>
+<p><strong>解</strong>　<span
+class="math inline">\(s\boldsymbol{I}-\boldsymbol{A}\)</span> 与 <span
+class="math inline">\(\boldsymbol{b}\)</span> 是否左互质，等价于 <span
+class="math inline">\(\mathrm{rank}[s\boldsymbol{I}-\boldsymbol{A},\
+\boldsymbol{b}]=2\)</span> 对一切 <span class="math inline">\(s\)</span>
+成立。计算得 <span class="math display">\[
+\begin{bmatrix}s&amp;-1&amp;0\\2&amp;s+3&amp;1\end{bmatrix},
+\]</span> 其 <span class="math inline">\(2\times2\)</span> 子式含 <span
+class="math inline">\(s\cdot(s+3)+2=s^2+3s+2\)</span> 与 <span
+class="math inline">\(1\)</span> 等，第二个子式恒为 <span
+class="math inline">\(1\)</span>，故秩恒为
+2，<strong>完全能控</strong>。同理 <span
+class="math inline">\([s\boldsymbol{I}-\boldsymbol{A};\
+\boldsymbol{c}^{\mathrm{T}}]\)</span> 的秩恒为
+2，<strong>完全能观测</strong>。这与第 4 章秩判据的结论一致。</p>
+<p><strong>11.3</strong>　证明：<span
+class="math inline">\((\boldsymbol{A},\boldsymbol{B})\)</span> 能控
+<span class="math inline">\(\Longleftrightarrow\)</span> <span
+class="math inline">\(s\boldsymbol{I}-\boldsymbol{A}\)</span> 与 <span
+class="math inline">\(\boldsymbol{B}\)</span> 左互质。（提示：利用 PBH
+判据与第 8 章互质判据。）</p>
+<p><strong>解</strong>　由 PBH 判据，能控 <span
+class="math inline">\(\Longleftrightarrow\)</span> 对一切 <span
+class="math inline">\(s\)</span>，<span
+class="math inline">\(\mathrm{rank}[s\boldsymbol{I}-\boldsymbol{A},\
+\boldsymbol{B}]=n\)</span>；由第 8 章互质判据，<span
+class="math inline">\(s\boldsymbol{I}-\boldsymbol{A}\)</span> 与 <span
+class="math inline">\(\boldsymbol{B}\)</span> 左互质 <span
+class="math inline">\(\Longleftrightarrow\)</span> 对一切 <span
+class="math inline">\(s\)</span>，<span
+class="math inline">\(\mathrm{rank}\begin{bmatrix}s\boldsymbol{I}-\boldsymbol{A}\\
+\boldsymbol{B}\end{bmatrix}\)</span>
+取满行数——注意此处应取“列满秩”形式：<span
+class="math inline">\([s\boldsymbol{I}-\boldsymbol{A},\
+\boldsymbol{B}]\)</span> 的行数为 <span
+class="math inline">\(n\)</span>，故条件即秩为 <span
+class="math inline">\(n\)</span>。两个判据的条件完全相同，命题得证。（等价地，存在多项式矩阵
+<span class="math inline">\(\boldsymbol{X}(s)\)</span>、<span
+class="math inline">\(\boldsymbol{Y}(s)\)</span> 使 <span
+class="math inline">\(\boldsymbol{X}(s)(s\boldsymbol{I}-\boldsymbol{A})+\boldsymbol{Y}(s)\boldsymbol{B}=\boldsymbol{I}\)</span>。）</p>
+<p><strong>11.4</strong>　设 <span
+class="math inline">\(\boldsymbol{G}_1(s)=\dfrac{1}{s+1}\)</span>、<span
+class="math inline">\(\boldsymbol{G}_2(s)=\dfrac{s+1}{s+2}\)</span>，按负反馈联接。求闭环特征矩阵，判断闭环是否稳定，并说明为什么“<span
+class="math inline">\(s+1\)</span> 的相消“会影响能控性。</p>
+<p><strong>解</strong>　<span
+class="math inline">\(\boldsymbol{G}_1=\dfrac{1}{s+1}\)</span> 即 <span
+class="math inline">\(\boldsymbol{N}_1=1\)</span>、<span
+class="math inline">\(\boldsymbol{D}_1=s+1\)</span>；<span
+class="math inline">\(\boldsymbol{G}_2=\dfrac{s+1}{s+2}\)</span> 即
+<span class="math inline">\(\boldsymbol{N}_2=s+1\)</span>、<span
+class="math inline">\(\boldsymbol{D}_2=s+2\)</span>。负反馈时闭环传递函数为
+<span class="math display">\[
+\boldsymbol{G}_{cl}=\frac{\boldsymbol{N}_1\boldsymbol{D}_2}{\boldsymbol{D}_1\boldsymbol{D}_2+\boldsymbol{N}_1\boldsymbol{N}_2}
+=\frac{s+2}{(s+1)(s+2)+(s+1)}=\frac{s+2}{(s+1)(s+3)} .
+\]</span> <strong>结论</strong>：闭环极点 <span
+class="math inline">\(-1\)</span>、<span
+class="math inline">\(-3\)</span>
+均在左半平面，故闭环<strong>稳定</strong>。但 <span
+class="math inline">\(s=-1\)</span> 这个极点恰好来自“<span
+class="math inline">\(\boldsymbol{G}_2\)</span> 的零点与 <span
+class="math inline">\(\boldsymbol{G}_1\)</span>
+的极点相消”：在状态空间中，该模态在回路内被“抵消”，成为不能控或不能观的模态；若该模态本身不稳定（如
+<span class="math inline">\(\boldsymbol{G}_1\)</span>
+的极点在右半平面），则闭环虽然“传递函数稳定”，内部却可能发散。这正是“相消影响能控性”的含义：<strong>传递函数的稳定性不等于内部稳定性</strong>。</p>
+<p><strong>11.5</strong>　说明严格系统等价与相似变换的关系：为什么说前者是后者的“推广”？</p>
+<p><strong>解</strong>　相似变换 <span
+class="math inline">\(\boldsymbol{A}\to\boldsymbol{T}^{-1}\boldsymbol{A}\boldsymbol{T}\)</span>、<span
+class="math inline">\(\boldsymbol{B}\to\boldsymbol{T}^{-1}\boldsymbol{B}\)</span>、<span
+class="math inline">\(\boldsymbol{C}\to\boldsymbol{C}\boldsymbol{T}\)</span>
+是严格系统等价在 <span
+class="math inline">\(\boldsymbol{U}=\boldsymbol{V}=\boldsymbol{T}^{-1}\)</span>、<span
+class="math inline">\(\boldsymbol{Y}=\boldsymbol{Z}=\boldsymbol{T}\)</span>、<span
+class="math inline">\(\boldsymbol{X}=\boldsymbol{0}\)</span>、<span
+class="math inline">\(\boldsymbol{W}=\boldsymbol{I}\)</span>
+时的特例。严格等价还允许：输入、输出的动态变换（由单模矩阵 <span
+class="math inline">\(\boldsymbol{V}\)</span>、<span
+class="math inline">\(\boldsymbol{U}\)</span>
+体现），以及状态与输入的混合变换（由 <span
+class="math inline">\(\boldsymbol{X}\)</span>
+体现）。故后者是前者的推广：<strong>相似变换保持“状态”这一概念，严格等价则连“什么是状态”都可以重新分配</strong>，只要保持外部行为不变。</p>
+<p><strong>11.6</strong>　对并联系统 <span
+class="math inline">\(\boldsymbol{G}=\boldsymbol{G}_1+\boldsymbol{G}_2\)</span>，举例说明“两个子系统都不能控、并联后却能控”是否可能，并给出理由。</p>
+<p><strong>解</strong>　<strong>不可能</strong>。证明：设 <span
+class="math inline">\(\boldsymbol{G}=\boldsymbol{G}_1+\boldsymbol{G}_2\)</span>
+对应并联系统 <span
+class="math inline">\(\boldsymbol{A}=\mathrm{diag}\{\boldsymbol{A}_1,\boldsymbol{A}_2\}\)</span>、<span
+class="math inline">\(\boldsymbol{B}=[\boldsymbol{B}_1;\boldsymbol{B}_2]\)</span>。若
+<span class="math inline">\((\boldsymbol{A}_1,\boldsymbol{B}_1)\)</span>
+不能控，则存在左特征向量 <span
+class="math inline">\(\boldsymbol{w}_1^{\mathrm{T}}\)</span> 使 <span
+class="math inline">\(\boldsymbol{w}_1^{\mathrm{T}}\boldsymbol{A}_1=\lambda\boldsymbol{w}_1^{\mathrm{T}}\)</span>、<span
+class="math inline">\(\boldsymbol{w}_1^{\mathrm{T}}\boldsymbol{B}_1=\boldsymbol{0}\)</span>。取
+<span
+class="math inline">\(\tilde{\boldsymbol{w}}^{\mathrm{T}}=[\boldsymbol{w}_1^{\mathrm{T}},\
+\boldsymbol{0}]\)</span>，则 <span
+class="math inline">\(\tilde{\boldsymbol{w}}^{\mathrm{T}}\boldsymbol{A}=\lambda\tilde{\boldsymbol{w}}^{\mathrm{T}}\)</span>、<span
+class="math inline">\(\tilde{\boldsymbol{w}}^{\mathrm{T}}\boldsymbol{B}=\boldsymbol{0}\)</span>，故并联系统仍有一个不能控模态。物理上，并联的两个子系统共享同一输入，某个子系统“够不着”的模态，另一个子系统无法替它补上——这与串联、反馈不同。</p>
+</body>
+</html>

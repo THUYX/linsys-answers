@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第7章 习题详解</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+<style>
+body{max-width:860px;margin:0 auto;padding:0 1.1em 3em;
+font-family:"Songti SC","SimSun","Noto Serif CJK SC",serif;
+line-height:1.8;color:#1a1a1a;background:#fdfdfb}
+.nav{position:sticky;top:0;background:#1F4E79;color:#fff;padding:.55em 1em;
+margin:0 -1.1em 1.2em;font-size:.92em;display:flex;gap:1em;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;opacity:.92}
+.nav a:hover{opacity:1;text-decoration:underline}
+h1{font-size:1.55em;border-bottom:2px solid #1F4E79;padding-bottom:.35em;margin-top:.6em}
+h2{font-size:1.15em;margin-top:1.8em;color:#1F4E79}
+strong{color:#111}
+p{margin:.55em 0;text-align:justify}
+code{background:#eef2f7;padding:.08em .35em;border-radius:3px;font-size:.92em}
+table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #ccc;padding:.3em .6em}
+.meta{color:#666;font-size:.88em;margin-top:2.4em;border-top:1px dashed #ccc;padding-top:.8em}
+@media (max-width:600px){body{font-size:15px}h1{font-size:1.3em}}
+</style></head>
+<body><div class="nav"><a href="ch06.html">← 上一章</a><a href="index.html">目录</a><a href="ch08.html">下一章 →</a><span style="margin-left:auto">线性系统理论 · 习题详解</span></div>
+<header id="title-block-header">
+<h1 class="title">第7章 习题详解</h1>
+</header>
+<h1
+id="第七章-线性二次型最优控制与状态估计">第七章　线性二次型最优控制与状态估计</h1>
+<h2 id="习题七">习题七</h2>
+<p><strong>7.1</strong>　设 <span
+class="math inline">\(\dot{x}=ax+bu\)</span>，<span
+class="math inline">\(J=\frac{1}{2}\int_0^\infty(qx^2+ru^2)\mathrm{d}t\)</span>。写出代数黎卡提方程，求最优增益与闭环极点，并讨论
+<span class="math inline">\(q/r\to0\)</span> 与 <span
+class="math inline">\(q/r\to\infty\)</span> 两种极限。</p>
+<p><strong>解</strong>　代数黎卡提方程为 <span class="math display">\[
+2aP-\frac{b^2}{r}P^2+q=0\ \Longrightarrow\
+P=\frac{ar}{b^2}+\sqrt{\left(\frac{ar}{b^2}\right)^2+\frac{qr}{b^2}} .
+\]</span> 最优增益 <span
+class="math inline">\(K=\dfrac{bP}{r}\)</span>，闭环极点 <span
+class="math display">\[
+a-bK=a-\frac{b^2P}{r}=-\sqrt{a^2+\frac{qb^2}{r}} .
+\]</span> <strong>极限讨论</strong>：<span
+class="math inline">\(q/r\to0\)</span> 时，若 <span
+class="math inline">\(a&gt;0\)</span>，<span
+class="math inline">\(P\to2ar/b^2\)</span>、<span
+class="math inline">\(K\to2a/b\)</span>，闭环极点趋于 <span
+class="math inline">\(-a\)</span>——即把不稳定的开环极点“镜像”到左半平面；若
+<span class="math inline">\(a&lt;0\)</span>，<span
+class="math inline">\(P\to0\)</span>、<span
+class="math inline">\(K\to0\)</span>，因为系统本身已稳定，指标又几乎不惩罚状态，最优策略是“不控制”。<span
+class="math inline">\(q/r\to\infty\)</span> 时 <span
+class="math inline">\(K\approx\sqrt{q/r}\)</span>、闭环极点 <span
+class="math inline">\(\approx-\sqrt{qb^2/r}\to-\infty\)</span>，即“用无穷大的控制能量换取无穷快的响应”。</p>
+<p><strong>7.2</strong>　设 <span
+class="math inline">\(\boldsymbol{A}=\begin{bmatrix}0 &amp; 1\\ 0 &amp;
+0\end{bmatrix}\)</span>，<span
+class="math inline">\(\boldsymbol{b}=\begin{bmatrix}0\\1\end{bmatrix}\)</span>，<span
+class="math inline">\(\boldsymbol{Q}=\mathrm{diag}\{1,0\}\)</span>，<span
+class="math inline">\(R=1\)</span>。求最优增益，并验证闭环极点为 <span
+class="math inline">\(-\frac{\sqrt{2}}{2}\pm\mathrm{j}\frac{\sqrt{2}}{2}\)</span>（提示：利用哈密顿矩阵）。</p>
+<p><strong>解</strong>　设 <span
+class="math inline">\(\boldsymbol{P}=\begin{bmatrix}p_{11}&amp;p_{12}\\p_{12}&amp;p_{22}\end{bmatrix}\)</span>，代入
+<span
+class="math inline">\(\boldsymbol{A}^{\mathrm{T}}\boldsymbol{P}+\boldsymbol{P}\boldsymbol{A}-\boldsymbol{P}\boldsymbol{b}\boldsymbol{b}^{\mathrm{T}}\boldsymbol{P}+\boldsymbol{Q}=\boldsymbol{0}\)</span>
+逐元展开： <span class="math display">\[
+-p_{12}^2+1=0,\qquad p_{11}-p_{12}p_{22}=0,\qquad 2p_{12}-p_{22}^2=0 .
+\]</span> 取正根得 <span class="math inline">\(p_{12}=1\)</span>、<span
+class="math inline">\(p_{22}=\sqrt2\)</span>、<span
+class="math inline">\(p_{11}=\sqrt2\)</span>，即 <span
+class="math display">\[
+\boldsymbol{P}=\begin{bmatrix}\sqrt2&amp;1\\1&amp;\sqrt2\end{bmatrix},\qquad
+\boldsymbol{K}=\boldsymbol{R}^{-1}\boldsymbol{b}^{\mathrm{T}}\boldsymbol{P}=[1,\
+\sqrt2].
+\]</span> 闭环矩阵 <span
+class="math inline">\(\boldsymbol{A}-\boldsymbol{b}\boldsymbol{K}=\begin{bmatrix}0&amp;1\\-1&amp;-\sqrt2\end{bmatrix}\)</span>，特征多项式
+<span class="math inline">\(s^2+\sqrt2 s+1\)</span>，极点为 <span
+class="math inline">\(-\frac{\sqrt2}{2}\pm\mathrm{j}\frac{\sqrt2}{2}\)</span>（阻尼比
+<span class="math inline">\(0.707\)</span>）。</p>
+<p><strong>7.3</strong>　证明：无限时间 LQ 问题中，若 <span
+class="math inline">\((\boldsymbol{A},\boldsymbol{B})\)</span>
+可镇定、<span
+class="math inline">\((\boldsymbol{A},\boldsymbol{Q}^{1/2})\)</span>
+可检测，则黎卡提方程的解 <span
+class="math inline">\(\boldsymbol{P}\)</span> 正定。</p>
+<p><strong>解</strong>　<strong>证明</strong>：设 <span
+class="math inline">\(\boldsymbol{P}\)</span>
+是代数黎卡提方程的半正定解。若存在 <span
+class="math inline">\(\boldsymbol{x}_0\neq\boldsymbol{0}\)</span> 使
+<span
+class="math inline">\(\boldsymbol{P}\boldsymbol{x}_0=\boldsymbol{0}\)</span>，则沿
+<span
+class="math inline">\(\boldsymbol{u}=-\boldsymbol{R}^{-1}\boldsymbol{B}^{\mathrm{T}}\boldsymbol{P}\boldsymbol{x}\)</span>
+的闭环轨迹（初值 <span
+class="math inline">\(\boldsymbol{x}_0\)</span>），有 <span
+class="math inline">\(V(\boldsymbol{x}_0)=0\)</span> 且 <span
+class="math inline">\(\dot
+V=-\boldsymbol{x}^{\mathrm{T}}(\boldsymbol{Q}+\boldsymbol{P}\boldsymbol{B}\boldsymbol{R}^{-1}\boldsymbol{B}^{\mathrm{T}}\boldsymbol{P})\boldsymbol{x}\le0\)</span>，故
+<span class="math inline">\(V\equiv0\)</span>、<span
+class="math inline">\(\boldsymbol{x}(t)\equiv\boldsymbol{x}_0\)</span>；代入闭环方程得
+<span
+class="math inline">\(\boldsymbol{A}\boldsymbol{x}_0=\boldsymbol{0}\)</span>
+且 <span
+class="math inline">\(\boldsymbol{Q}^{1/2}\boldsymbol{x}_0=\boldsymbol{0}\)</span>。由可检测性，<span
+class="math inline">\(\boldsymbol{Q}^{1/2}\boldsymbol{x}_0=\boldsymbol{0}\)</span>
+且 <span
+class="math inline">\(\boldsymbol{A}\boldsymbol{x}_0=\boldsymbol{0}\)</span>
+蕴含 <span
+class="math inline">\(\boldsymbol{x}_0=\boldsymbol{0}\)</span>（否则不变零模态），矛盾。故
+<span class="math inline">\(\boldsymbol{P}&gt;0\)</span>。</p>
+<p><strong>7.4</strong>　用配方法证明定理 7.2 的最优性。</p>
+<p><strong>解</strong>　对任意容许控制，令 <span
+class="math inline">\(\boldsymbol{u}=-\boldsymbol{R}^{-1}\boldsymbol{B}^{\mathrm{T}}\boldsymbol{P}\boldsymbol{x}+\boldsymbol{v}\)</span>，利用黎卡提方程（7.8）计算
+<span
+class="math inline">\(\frac{\mathrm{d}}{\mathrm{d}t}(\boldsymbol{x}^{\mathrm{T}}\boldsymbol{P}\boldsymbol{x})\)</span>，得
+<span class="math display">\[
+J=\frac{1}{2}\boldsymbol{x}_0^{\mathrm{T}}\boldsymbol{P}\boldsymbol{x}_0
++\frac{1}{2}\int_0^{\infty}\boldsymbol{v}^{\mathrm{T}}\boldsymbol{R}\boldsymbol{v}\,\mathrm{d}t\
+\ge\
+\frac{1}{2}\boldsymbol{x}_0^{\mathrm{T}}\boldsymbol{P}\boldsymbol{x}_0,
+\]</span> 等号当且仅当 <span
+class="math inline">\(\boldsymbol{v}\equiv\boldsymbol{0}\)</span>，即
+<span
+class="math inline">\(\boldsymbol{u}=-\boldsymbol{R}^{-1}\boldsymbol{B}^{\mathrm{T}}\boldsymbol{P}\boldsymbol{x}\)</span>。这同时证明了最优性与唯一性。</p>
+<p><strong>7.5</strong>　对例 7.1，画出 <span
+class="math inline">\(q/r\)</span> 从 <span
+class="math inline">\(0.01\)</span> 到 <span
+class="math inline">\(100\)</span>
+变化时闭环极点的轨迹，并解释其与根轨迹的关系。</p>
+<p><strong>解</strong>　由题 7.1，闭环极点 <span
+class="math inline">\(s_{cl}=-\sqrt{a^2+qb^2/r}\)</span> 随 <span
+class="math inline">\(q/r\)</span> 增大而单调左移：<span
+class="math inline">\(q/r\to0\)</span> 时 <span
+class="math inline">\(s_{cl}\to-|a|\)</span>，<span
+class="math inline">\(q/r\to\infty\)</span> 时 <span
+class="math inline">\(s_{cl}\to-\infty\)</span>。把 <span
+class="math inline">\(q/r\)</span> 视为可变参数，<span
+class="math inline">\(s_{cl}\)</span> 的轨迹就是实轴上的半直线 <span
+class="math inline">\((-\infty,-|a|]\)</span>，起点是开环极点的“镜像”<span
+class="math inline">\(-|a|\)</span>。这与根轨迹的区别在于：根轨迹是“增益
+<span class="math inline">\(k\)</span>
+变化时闭环极点的轨迹”，其起点是开环极点、终点是开环零点；而 LQ
+的“轨迹”由权比驱动，起点是开环极点的镜像、终点是无穷远——<strong>两者都体现了“加大反馈强度使极点左移”这一共同规律</strong>。</p>
+<p><strong>7.6</strong>　设系统为 <span
+class="math inline">\(\dot{x}_1=x_2\)</span>、<span
+class="math inline">\(\dot{x}_2=u\)</span>，量测为 <span
+class="math inline">\(y=x_1+v\)</span>，过程噪声作用于 <span
+class="math inline">\(\dot{x}_2\)</span>。写出卡尔曼滤波的黎卡提方程，并说明为什么增大量测噪声强度
+<span class="math inline">\(V\)</span> 会使滤波器“变慢”。</p>
+<p><strong>解</strong>　取状态 <span
+class="math inline">\([x_1,x_2]^{\mathrm{T}}\)</span>，<span
+class="math inline">\(\boldsymbol{A}=\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}\)</span>，<span
+class="math inline">\(\boldsymbol{C}=[1,0]\)</span>，<span
+class="math inline">\(\boldsymbol{W}=\begin{bmatrix}0&amp;0\\0&amp;w\end{bmatrix}\)</span>，<span
+class="math inline">\(\boldsymbol{V}=V\)</span>。滤波黎卡提方程为 <span
+class="math display">\[
+\boldsymbol{A}\boldsymbol{\Sigma}+\boldsymbol{\Sigma}\boldsymbol{A}^{\mathrm{T}}-\boldsymbol{\Sigma}\boldsymbol{C}^{\mathrm{T}}V^{-1}\boldsymbol{C}\boldsymbol{\Sigma}+\boldsymbol{W}=\boldsymbol{0}.
+\]</span> 展开得 <span
+class="math inline">\(\sigma_{12}=\sqrt{wV}\)</span>、<span
+class="math inline">\(\sigma_{11}=\sqrt{2V\sigma_{12}}=\sqrt{2V\sqrt{wV}}\)</span>、<span
+class="math inline">\(\sigma_{22}=\sigma_{11}\sigma_{12}/V\)</span>。增益
+<span class="math display">\[
+\boldsymbol{L}=\boldsymbol{\Sigma}\boldsymbol{C}^{\mathrm{T}}V^{-1}=\frac{1}{V}\begin{bmatrix}\sigma_{11}\\
+\sigma_{12}\end{bmatrix}
+=\begin{bmatrix}\sqrt2\,(w/V)^{1/4}\\ (w/V)^{1/2}\end{bmatrix}.
+\]</span> <span class="math inline">\(V\)</span> 增大时 <span
+class="math inline">\(w/V\)</span> 减小，<span
+class="math inline">\(\boldsymbol{L}\)</span>
+随之减小——滤波器“更相信模型、更不相信量测”，修正变慢，故称“变慢”。</p>
+<p><strong>7.7</strong>　验证 LQ 与 Kalman
+滤波的对偶关系（式（7.8）与式（7.14）的稳态形式）。</p>
+<p><strong>解</strong>　把 LQ 的黎卡提方程 <span
+class="math inline">\(\boldsymbol{A}^{\mathrm{T}}\boldsymbol{P}+\boldsymbol{P}\boldsymbol{A}-\boldsymbol{P}\boldsymbol{B}\boldsymbol{R}^{-1}\boldsymbol{B}^{\mathrm{T}}\boldsymbol{P}+\boldsymbol{Q}=\boldsymbol{0}\)</span>
+作替换 <span
+class="math inline">\(\boldsymbol{A}\to\boldsymbol{A}^{\mathrm{T}}\)</span>、<span
+class="math inline">\(\boldsymbol{B}\to\boldsymbol{C}^{\mathrm{T}}\)</span>、<span
+class="math inline">\(\boldsymbol{R}\to\boldsymbol{V}\)</span>、<span
+class="math inline">\(\boldsymbol{Q}\to\boldsymbol{W}\)</span>、<span
+class="math inline">\(\boldsymbol{P}\to\boldsymbol{\Sigma}\)</span>，即得滤波黎卡提方程
+<span
+class="math inline">\(\boldsymbol{A}\boldsymbol{\Sigma}+\boldsymbol{\Sigma}\boldsymbol{A}^{\mathrm{T}}-\boldsymbol{\Sigma}\boldsymbol{C}^{\mathrm{T}}\boldsymbol{V}^{-1}\boldsymbol{C}\boldsymbol{\Sigma}+\boldsymbol{W}=\boldsymbol{0}\)</span>；相应地，控制增益
+<span
+class="math inline">\(\boldsymbol{K}=\boldsymbol{R}^{-1}\boldsymbol{B}^{\mathrm{T}}\boldsymbol{P}\)</span>
+与滤波增益 <span
+class="math inline">\(\boldsymbol{L}=\boldsymbol{\Sigma}\boldsymbol{C}^{\mathrm{T}}\boldsymbol{V}^{-1}\)</span>
+互为对偶。二者是同一数学问题的两个“转置”版本。</p>
+<p><strong>7.8</strong>　（MATLAB 练习）用
+<code>lqr</code>、<code>care</code>、<code>kalman</code>、<code>lqg</code>
+完成题 7.2 与
+7.6，比较“理论计算”与“命令求解”的结果，并检验闭环稳定裕度。</p>
+<p><strong>解</strong>　参考步骤：<code>[K,P,e]=lqr(A,B,Q,R)</code>
+与手算结果对照；<code>care</code>
+直接解代数黎卡提方程；<code>[kest,L,P]=kalman(sys,W,V)</code>
+求滤波增益；<code>reg=lqg(sys,kest)</code> 组合成 LQG 控制器；最后用
+<code>margin</code> 或 <code>bode</code>
+检查闭环增益裕度与相位裕度，验证 LQ 调节系统具有 <span
+class="math inline">\([1/2,\infty)\)</span> 的增益裕度与约 <span
+class="math inline">\(60^{\circ}\)</span> 的相位裕度。</p>
+</body>
+</html>

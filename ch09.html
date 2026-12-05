@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第9章 习题详解</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+<style>
+body{max-width:860px;margin:0 auto;padding:0 1.1em 3em;
+font-family:"Songti SC","SimSun","Noto Serif CJK SC",serif;
+line-height:1.8;color:#1a1a1a;background:#fdfdfb}
+.nav{position:sticky;top:0;background:#1F4E79;color:#fff;padding:.55em 1em;
+margin:0 -1.1em 1.2em;font-size:.92em;display:flex;gap:1em;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;opacity:.92}
+.nav a:hover{opacity:1;text-decoration:underline}
+h1{font-size:1.55em;border-bottom:2px solid #1F4E79;padding-bottom:.35em;margin-top:.6em}
+h2{font-size:1.15em;margin-top:1.8em;color:#1F4E79}
+strong{color:#111}
+p{margin:.55em 0;text-align:justify}
+code{background:#eef2f7;padding:.08em .35em;border-radius:3px;font-size:.92em}
+table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #ccc;padding:.3em .6em}
+.meta{color:#666;font-size:.88em;margin-top:2.4em;border-top:1px dashed #ccc;padding-top:.8em}
+@media (max-width:600px){body{font-size:15px}h1{font-size:1.3em}}
+</style></head>
+<body><div class="nav"><a href="ch08.html">← 上一章</a><a href="index.html">目录</a><a href="ch10.html">下一章 →</a><span style="margin-left:auto">线性系统理论 · 习题详解</span></div>
+<header id="title-block-header">
+<h1 class="title">第9章 习题详解</h1>
+</header>
+<h1
+id="第九章-传递函数矩阵的矩阵分式描述">第九章　传递函数矩阵的矩阵分式描述</h1>
+<h2 id="习题九">习题九</h2>
+<p><strong>9.1</strong>　把 <span
+class="math inline">\(\boldsymbol{G}(s)=\begin{bmatrix}\dfrac{1}{s+1}
+&amp; \dfrac{1}{s+2}\\ \dfrac{s}{s+1} &amp; 0\end{bmatrix}\)</span>
+写成右 MFD，并判断其是否不可简约。</p>
+<p><strong>解</strong>　按列通分：第 1 列分母 <span
+class="math inline">\(s+1\)</span>（两元素的分母相同），第 2 列分母
+<span class="math inline">\(s+2\)</span>，故 <span
+class="math display">\[
+\boldsymbol{N}(s)=\begin{bmatrix}1&amp;1\\s&amp;0\end{bmatrix},\qquad
+\boldsymbol{D}(s)=\begin{bmatrix}s+1&amp;0\\0&amp;s+2\end{bmatrix},\qquad
+\boldsymbol{G}=\boldsymbol{N}\boldsymbol{D}^{-1}.
+\]</span> 检验互质性：<span class="math inline">\(s=-1\)</span> 处 <span
+class="math inline">\(\boldsymbol{D}=\mathrm{diag}\{0,1\}\)</span>、<span
+class="math inline">\(\boldsymbol{N}=\begin{bmatrix}1&amp;1\\-1&amp;0\end{bmatrix}\)</span>，<span
+class="math inline">\([\boldsymbol{D};\boldsymbol{N}]\)</span> 的秩为
+2；<span class="math inline">\(s=-2\)</span> 处 <span
+class="math inline">\(\boldsymbol{D}=\mathrm{diag}\{-1,0\}\)</span>、<span
+class="math inline">\(\boldsymbol{N}=\begin{bmatrix}1&amp;1\\-2&amp;0\end{bmatrix}\)</span>，秩也为
+2。故右互质，该 MFD <strong>不可简约</strong>，麦克米伦次数为 <span
+class="math inline">\(\deg\det\boldsymbol{D}=2\)</span>。</p>
+<p><strong>9.2</strong>　设 <span
+class="math inline">\(\boldsymbol{G}(s)=\begin{bmatrix}\dfrac{s+2}{s+1}
+&amp; 0\\ 0 &amp;
+\dfrac{1}{s+3}\end{bmatrix}\)</span>，判断其真性；若非真，求出其严真分解。</p>
+<p><strong>解</strong>　<span
+class="math inline">\(\boldsymbol{G}(s)=\mathrm{diag}\left\{\dfrac{s+2}{s+1},\
+\dfrac{1}{s+3}\right\}\)</span>。第一个元素分子分母同阶，故 <span
+class="math inline">\(\boldsymbol{G}\)</span>
+是<strong>真</strong>的，但不是严真的。严真分解：作多项式除法 <span
+class="math display">\[
+\frac{s+2}{s+1}=1+\frac{1}{s+1},
+\]</span> 于是 <span class="math display">\[
+\boldsymbol{G}(s)=\underbrace{\begin{bmatrix}1&amp;0\\0&amp;0\end{bmatrix}}_{\boldsymbol{Q}(s)}
++\underbrace{\begin{bmatrix}\dfrac{1}{s+1}&amp;0\\0&amp;\dfrac{1}{s+3}\end{bmatrix}}_{\boldsymbol{R}(s)\boldsymbol{D}^{-1}(s)}
+.
+\]</span> 常数项 <span class="math inline">\(\boldsymbol{Q}\)</span>
+对应直通通道（物理上是比例环节），严真部分可由状态空间实现。</p>
+<p><strong>9.3</strong>　证明定理 9.1（真性判据）。</p>
+<p><strong>解</strong>　<strong>证明</strong>：设 <span
+class="math inline">\(\boldsymbol{G}=\boldsymbol{N}\boldsymbol{D}^{-1}\)</span>，<span
+class="math inline">\(\boldsymbol{D}\)</span> 列既约、列次数为 <span
+class="math inline">\(k_i\)</span>，<span
+class="math inline">\(\boldsymbol{N}\)</span> 的列次数为 <span
+class="math inline">\(n_i\)</span>。由 <span
+class="math inline">\(\boldsymbol{G}=\boldsymbol{N}\,\mathrm{adj}(\boldsymbol{D})/\det\boldsymbol{D}\)</span>，第
+<span class="math inline">\(i\)</span> 列分子次数不超过 <span
+class="math inline">\(n_i+\sum_{j\neq i}k_j\)</span>，而分母次数为 <span
+class="math inline">\(\sum_j k_j\)</span>。故 <span
+class="math inline">\(\boldsymbol{G}\)</span> 为真（分子次数 ≤
+分母次数）当且仅当 <span class="math inline">\(n_i\le
+k_i\)</span>；为严真当且仅当 <span
+class="math inline">\(n_i&lt;k_i\)</span>。若 <span
+class="math inline">\(\boldsymbol{D}\)</span> 不列既约，应先作既约化（第
+8.5 节），否则“列次数之和”会大于 <span
+class="math inline">\(\deg\det\boldsymbol{D}\)</span>，比较将失效。</p>
+<p><strong>9.4</strong>　设 <span
+class="math inline">\(\boldsymbol{N}(s)=\begin{bmatrix}1 &amp;
+s\end{bmatrix}\)</span>，<span
+class="math inline">\(\boldsymbol{D}(s)=\begin{bmatrix}s+1 &amp; 0\\ 0
+&amp; s+2\end{bmatrix}\)</span>。求 <span
+class="math inline">\(\boldsymbol{N}\boldsymbol{D}^{-1}\)</span>
+的不可简约 MFD，并计算其麦克米伦次数。</p>
+<p><strong>解</strong>　<span
+class="math inline">\(\boldsymbol{N}(s)=[1,\ s]\)</span>，<span
+class="math inline">\(\boldsymbol{D}(s)=\mathrm{diag}\{s+1,\
+s+2\}\)</span>， <span class="math display">\[
+\boldsymbol{G}(s)=\boldsymbol{N}\boldsymbol{D}^{-1}=\left[\frac{1}{s+1},\
+\frac{s}{s+2}\right].
+\]</span> 检验右互质：<span class="math inline">\(s=-1\)</span> 处 <span
+class="math inline">\([\boldsymbol{D};\boldsymbol{N}]=\begin{bmatrix}0&amp;0\\0&amp;1\\1&amp;-1\end{bmatrix}\)</span>
+秩为 2；<span class="math inline">\(s=-2\)</span> 处 <span
+class="math inline">\(\begin{bmatrix}-1&amp;0\\0&amp;0\\1&amp;-2\end{bmatrix}\)</span>
+秩为 2。故不可简约，麦克米伦次数 <span class="math display">\[
+\delta(\boldsymbol{G})=\deg\det\boldsymbol{D}=1+1=2 .
+\]</span>
+这与“一个一阶极点加一个一阶极点”的直观一致；两个通道的相对阶分别为 <span
+class="math inline">\(1\)</span> 与 <span
+class="math inline">\(0\)</span>（<span
+class="math inline">\(s/(s+2)\)</span> 为真而非严真）。</p>
+<p><strong>9.5</strong>　说明：为什么“不可简约 MFD
+的分母行列式次数”等于“系统的阶数”？（提示：结合第 10
+章的最小实现理论。）</p>
+<p><strong>解</strong>　不可简约 MFD 的分母行列式次数等于 <span
+class="math inline">\(\delta(\boldsymbol{G})\)</span>（定理
+9.3），而最小实现的维数也等于 <span
+class="math inline">\(\delta(\boldsymbol{G})\)</span>（定理
+10.3），故二者相等。直观上：约去公因子后，分母的“阶数”恰好等于系统“真正需要”的动态阶数；任何实现都必须至少提供这么多状态，而控制器形实现恰好提供这么多，所以它是最小实现。反过来，若
+MFD 可简约，分母含“多余”的因子，其行列式次数大于 <span
+class="math inline">\(\delta(\boldsymbol{G})\)</span>，对应的实现必然含有不能控或不能观的模态。</p>
+</body>
+</html>
