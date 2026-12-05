@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>极点配置交互演示 · 线性系统理论</title>
+<style>
+  body{margin:0;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#fbfcfe;color:#1f2937}
+  header{background:#1F4E79;color:#fff;padding:14px 18px}
+  header a{color:#cfe2f3;text-decoration:none;margin-right:14px}
+  h1{font-size:1.15em;margin:0}
+  main{max-width:860px;margin:0 auto;padding:16px}
+  .row{display:flex;gap:14px;flex-wrap:wrap}
+  .card{background:#fff;border:1px solid #e5e9f0;border-radius:10px;padding:12px;flex:1 1 360px}
+  canvas{width:100%;height:auto;touch-action:none;display:block}
+  .hint{color:#6b7280;font-size:.9em;margin:6px 0 0}
+  .val{font-variant-numeric:tabular-nums;color:#1F4E79;font-weight:600}
+  footer{text-align:center;color:#8a94a6;font-size:.85em;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">← 返回目录</a>
+  <a href="anim.html">参数动画</a>
+  <h1>交互演示 ①　拖动极点，看阶跃响应怎么变</h1>
+</header>
+<main>
+<div class="row">
+  <div class="card">
+    <canvas id="sp" width="380" height="380"></canvas>
+    <p class="hint">在左半平面按住红色极点拖动。虚线为共轭极点，灰底为稳定区域。</p>
+  </div>
+  <div class="card">
+    <canvas id="rp" width="420" height="300"></canvas>
+    <p class="hint">
+      ζ = <span class="val" id="zeta"></span>　ω<sub>n</sub> = <span class="val" id="wn"></span> rad/s<br>
+      超调 σ% = <span class="val" id="os"></span>　调节时间 t<sub>s</sub> = <span class="val" id="ts"></span> s
+    </p>
+  </div>
+</div>
+<p class="hint">要点：越靠左（实部越负）响应越快；越靠近虚轴（ζ 越小）振荡越强；ζ=0.707 附近超调约 4.3%。</p>
+</main>
+<footer>线性系统理论 · 配套数字资源</footer>
+<script>
+const sp = document.getElementById('sp'), ctx = sp.getContext('2d');
+const rp = document.getElementById('rp'), rctx = rp.getContext('2d');
+const W = 380, H = 380, CX = 190, CY = 190, SC = 45;
+let sigma = -1.0, omega = 1.5;      // current pole
+let drag = false;
+
+function toPx(s, w) { return [CX + s * SC, CY - w * SC]; }
+
+function drawPlane() {
+  ctx.clearRect(0, 0, W, H);
+  // stable half plane
+  ctx.fillStyle = '#f3f6fa';
+  ctx.fillRect(0, 0, CX, H);
+  ctx.strokeStyle = '#d5dbe5'; ctx.lineWidth = 1;
+  for (let i = -4; i <= 4; i++) {
+    const [x] = toPx(i, 0);
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let j = -4; j <= 4; j++) {
+    const [, y] = toPx(0, j);
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  ctx.strokeStyle = '#8a94a6'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0, CY); ctx.lineTo(W, CY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(CX, 0); ctx.lineTo(CX, H); ctx.stroke();
+  ctx.fillStyle = '#8a94a6'; ctx.font = '12px sans-serif';
+  ctx.fillText('Re', W - 24, CY - 6); ctx.fillText('Im', CX + 6, 14);
+  // poles
+  const [px, py] = toPx(sigma, omega);
+  const [px2, py2] = toPx(sigma, -omega);
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = '#b91c1c';
+  ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px2, py2); ctx.stroke();
+  ctx.setLineDash([]);
+  for (const [x, y] of [[px, py], [px2, py2]]) {
+    ctx.beginPath(); ctx.arc(x, y, 7, 0, 2 * Math.PI);
+    ctx.fillStyle = '#dc2626'; ctx.fill();
+  }
+  ctx.fillStyle = '#dc2626'; ctx.font = '12px sans-serif';
+  ctx.fillText('极点', px + 10, py - 8);
+}
+
+function response() {
+  const wn = Math.max(0.2, Math.hypot(sigma, omega));
+  const zeta = Math.min(0.999, Math.max(0.001, -sigma / wn));
+  const A = [[0, 1], [-wn * wn, -2 * zeta * wn]], B = [0, 1], C = [1, 0];
+  const dt = 0.004, N = 2200;   // 8.8 s
+  let x = [0, 0]; const ys = [];
+  const f = (x, u) => [A[0][0] * x[0] + A[0][1] * x[1] + B[0] * u,
+                       A[1][0] * x[0] + A[1][1] * x[1] + B[1] * u];
+  for (let k = 0; k < N; k++) {
+    const k1 = f(x, 1), k2 = f([x[0] + dt / 2 * k1[0], x[1] + dt / 2 * k1[1]], 1);
+    const k3 = f([x[0] + dt / 2 * k2[0], x[1] + dt / 2 * k2[1]], 1);
+    const k4 = f([x[0] + dt * k3[0], x[1] + dt * k3[1]], 1);
+    x = [x[0] + dt / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]),
+         x[1] + dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])];
+    ys.push(C[0] * x[0] + C[1] * x[1]);
+  }
+  // draw
+  const w = 420, h = 300, ml = 44, mb = 34, mt = 14, mr = 12;
+  rctx.clearRect(0, 0, w, h);
+  const tmax = N * dt, ymax = Math.max(1.6, Math.max(...ys) * 1.05);
+  const X = t => ml + (t / tmax) * (w - ml - mr);
+  const Y = y => h - mb - (y / ymax) * (h - mb - mt);
+  rctx.strokeStyle = '#e5e9f0'; rctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const y = Y(i * ymax / 4);
+    rctx.beginPath(); rctx.moveTo(ml, y); rctx.lineTo(w - mr, y); rctx.stroke();
+    rctx.fillStyle = '#8a94a6'; rctx.font = '11px sans-serif';
+    rctx.fillText((i * ymax / 4).toFixed(1), 8, y + 4);
+  }
+  for (let i = 0; i <= 4; i++) {
+    const x = X(i * tmax / 4);
+    rctx.beginPath(); rctx.moveTo(x, mt); rctx.lineTo(x, h - mb); rctx.stroke();
+    rctx.fillStyle = '#8a94a6'; rctx.fillText((i * tmax / 4).toFixed(0), x - 6, h - 12);
+  }
+  rctx.strokeStyle = '#9ca3af'; rctx.setLineDash([5, 4]);
+  rctx.beginPath(); rctx.moveTo(ml, Y(1)); rctx.lineTo(w - mr, Y(1)); rctx.stroke();
+  rctx.setLineDash([]);
+  rctx.strokeStyle = '#1F5FA8'; rctx.lineWidth = 2; rctx.beginPath();
+  ys.forEach((y, k) => { const px = X(k * dt), py = Y(y); k ? rctx.lineTo(px, py) : rctx.moveTo(px, py); });
+  rctx.stroke();
+  rctx.fillStyle = '#1f2937'; rctx.font = '12px sans-serif';
+  rctx.fillText('y(t) 阶跃响应', ml + 6, mt + 14);
+  // metrics
+  const peak = Math.max(...ys), os = Math.max(0, (peak - 1) * 100);
+  let ts = tmax;
+  for (let k = ys.length - 1; k >= 0; k--) {
+    if (Math.abs(ys[k] - 1) > 0.02) { ts = (k + 1) * dt; break; }
+  }
+  document.getElementById('zeta').textContent = zeta.toFixed(3);
+  document.getElementById('wn').textContent = wn.toFixed(2);
+  document.getElementById('os').textContent = os.toFixed(1);
+  document.getElementById('ts').textContent = ts.toFixed(2);
+}
+
+function redraw() { drawPlane(); response(); }
+
+sp.addEventListener('pointerdown', e => { drag = true; sp.setPointerCapture(e.pointerId); move(e); });
+sp.addEventListener('pointermove', e => { if (drag) move(e); });
+sp.addEventListener('pointerup', () => { drag = false; });
+function move(e) {
+  const r = sp.getBoundingClientRect();
+  const x = (e.clientX - r.left) * (W / r.width);
+  const y = (e.clientY - r.top) * (H / r.height);
+  sigma = Math.min(-0.15, Math.max(-3.5, (x - CX) / SC));
+  omega = Math.min(3.5, Math.max(0.0, (CY - y) / SC));
+  redraw();
+}
+redraw();
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>参数扫描动画 · 线性系统理论</title>
+<style>
+  body{margin:0;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#fbfcfe;color:#1f2937;line-height:1.7}
+  header{background:#1F4E79;color:#fff;padding:14px 18px}
+  header a{color:#cfe2f3;text-decoration:none;margin-right:14px}
+  h1{font-size:1.3em;margin:0 0 6px}
+  main{max-width:820px;margin:0 auto;padding:18px}
+  section{background:#fff;border:1px solid #e5e9f0;border-radius:10px;padding:16px;margin:18px 0}
+  h2{font-size:1.1em;color:#1F4E79;margin:0 0 8px}
+  img{width:100%;max-width:560px;display:block;margin:10px auto;border:1px solid #eee;border-radius:6px}
+  .note{color:#555;font-size:.95em}
+  footer{text-align:center;color:#8a94a6;font-size:.85em;padding:24px}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">← 返回目录</a>
+  <a href="../index.html">习题详解</a>
+  <h1>参数扫描动画</h1>
+  <div style="font-size:.9em;color:#cfe2f3">扫码即看，无需安装任何软件</div>
+</header>
+<main>
+
+<section id="locus">
+  <h2>① 根轨迹：增益 k 从 0.01 扫到 160</h2>
+  <p class="note">对象 G(s)=1/[s(s+1)(s+2)]，闭环极点随 k 移动。注意 $k$ 增大时两个复极点向左、第三个极点向右，最终在虚轴附近“擦边”——这一步决定了稳定增益上限。</p>
+  <img src="../anim/root_locus.gif" alt="根轨迹动画">
+</section>
+
+<section id="discrete">
+  <h2>② 离散极点：采样周期 T 从 0.05 s 扫到 3 s</h2>
+  <p class="note">连续系统极点为 ±j2，采样后 z=e^(sT) 沿单位圆移动。T=π/2 时极点落到 z=−1，恰好是能控性退化点——采样周期取 π/ω 的整数倍会“吃掉”能控性。</p>
+  <img src="../anim/discrete_poles.gif" alt="离散极点动画">
+</section>
+
+<section id="cond">
+  <h2>③ 能控性退化：ε 从 10⁻³ 扫到 1</h2>
+  <p class="note">A=[0 1; 0 0]，B=[ε, 1]ᵀ。判据始终满秩，但条件数按 1/ε² 增长——秩是“是/否”，条件数是“好不好控”。</p>
+  <img src="../anim/ctrl_degrade.gif" alt="能控性退化动画">
+</section>
+
+<p class="note">提示：GIF 会自动循环播放；手机上可双指放大查看细节。</p>
+</main>
+<footer>线性系统理论 · 配套数字资源</footer>
+</body>
+</html>

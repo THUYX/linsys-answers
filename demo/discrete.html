@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>采样周期交互演示 · 线性系统理论</title>
+<style>
+  body{margin:0;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#fbfcfe;color:#1f2937}
+  header{background:#1F4E79;color:#fff;padding:14px 18px}
+  header a{color:#cfe2f3;text-decoration:none;margin-right:14px}
+  h1{font-size:1.15em;margin:0}
+  main{max-width:860px;margin:0 auto;padding:16px}
+  .row{display:flex;gap:14px;flex-wrap:wrap}
+  .card{background:#fff;border:1px solid #e5e9f0;border-radius:10px;padding:12px;flex:1 1 360px}
+  canvas{width:100%;height:auto;display:block}
+  input[type=range]{width:100%}
+  .val{color:#1F4E79;font-weight:600;font-variant-numeric:tabular-nums}
+  .hint{color:#6b7280;font-size:.9em}
+  footer{text-align:center;color:#8a94a6;font-size:.85em;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">← 返回目录</a>
+  <a href="anim.html">参数动画</a>
+  <h1>交互演示 ③　拖动采样周期 T，看极点如何绕单位圆</h1>
+</header>
+<main>
+<div class="card" style="margin-bottom:14px">
+  <label>T = <span class="val" id="tv"></span> s</label>
+  <input id="sl" type="range" min="0.05" max="3" step="0.01" value="0.5">
+  <p class="hint">连续对象 A=[0 1; −4 0]，极点为 ±j2。采样后 z = e^(sT)，沿单位圆移动；T = π/2 ≈ 1.571 s 时落到 z = −1（能控性退化点）。</p>
+</div>
+<div class="row">
+  <div class="card"><canvas id="zp" width="380" height="380"></canvas></div>
+  <div class="card">
+    <canvas id="yp" width="420" height="300"></canvas>
+    <p class="hint">|z|max = <span class="val" id="zm"></span>　离散极点 = <span class="val" id="pv"></span></p>
+  </div>
+</div>
+<p class="hint">要点：ZOH 离散化保持稳定性（|z|&lt;1 恒成立），但 T 过大时采样间动态丢失；T 取 π/ω 的整数倍会让能控性矩阵降秩。</p>
+</main>
+<footer>线性系统理论 · 配套数字资源</footer>
+<script>
+const zp = document.getElementById('zp'), ctx = zp.getContext('2d');
+const yp = document.getElementById('yp'), yctx = yp.getContext('2d');
+const A = [[0, 1], [-4, 0]], B = [0, 1];
+const CX = 190, CY = 190, SC = 80;
+
+function matmul(M, N) {
+  return [[M[0][0]*N[0][0]+M[0][1]*N[1][0], M[0][0]*N[0][1]+M[0][1]*N[1][1]],
+          [M[1][0]*N[0][0]+M[1][1]*N[1][0], M[1][0]*N[0][1]+M[1][1]*N[1][1]]];
+}
+function discretize(T) {
+  // Ad = expm(A*T) by 24-term series; Bd = sum A^k T^(k+1)/(k+1)! B
+  let P = [[1, 0], [0, 1]], Ad = [[0, 0], [0, 0]], Bd = [0, 0];
+  let term = [[1, 0], [0, 1]];
+  for (let k = 0; k < 24; k++) {
+    if (k > 0) term = matmul(term, A);
+    const f = Math.pow(T, k) / fact(k);
+    Ad[0][0] += term[0][0]*f; Ad[0][1] += term[0][1]*f;
+    Ad[1][0] += term[1][0]*f; Ad[1][1] += term[1][1]*f;
+    const g = Math.pow(T, k+1) / fact(k+1);
+    Bd[0] += (term[0][0]*B[0] + term[0][1]*B[1]) * g;
+    Bd[1] += (term[1][0]*B[0] + term[1][1]*B[1]) * g;
+  }
+  return { Ad, Bd };
+}
+function fact(n) { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; }
+function poles(Ad) {
+  const tr = Ad[0][0] + Ad[1][1], det = Ad[0][0]*Ad[1][1] - Ad[0][1]*Ad[1][0];
+  const d = tr*tr - 4*det;
+  if (d >= 0) { const r = Math.sqrt(d); return [[(tr+r)/2, 0], [(tr-r)/2, 0]]; }
+  const im = Math.sqrt(-d)/2; return [[tr/2, im], [tr/2, -im]];
+}
+
+function drawZ(T, ps) {
+  ctx.clearRect(0, 0, 380, 380);
+  ctx.strokeStyle = '#d5dbe5';
+  for (let i = -2; i <= 2; i++) {
+    const x = CX + i * SC, y = CY - i * SC;
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 380); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(380, y); ctx.stroke();
+  }
+  ctx.strokeStyle = '#8a94a6'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0, CY); ctx.lineTo(380, CY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(CX, 0); ctx.lineTo(CX, 380); ctx.stroke();
+  // unit circle
+  ctx.strokeStyle = '#1F5FA8'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(CX, CY, SC, 0, 2 * Math.PI); ctx.stroke();
+  // trail
+  ctx.strokeStyle = '#c7d7ea'; ctx.lineWidth = 2; ctx.beginPath();
+  for (let t = 0.05; t <= 3.001; t += 0.05) {
+    const p = poles(discretize(t).Ad)[0];
+    const x = CX + p[0]*SC, y = CY - p[1]*SC;
+    t === 0.05 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  // current poles
+  ctx.fillStyle = '#dc2626';
+  for (const p of ps) { ctx.beginPath(); ctx.arc(CX + p[0]*SC, CY - p[1]*SC, 7, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#8a94a6'; ctx.font = '12px sans-serif';
+  ctx.fillText('Re z', 340, CY - 6); ctx.fillText('Im z', CX + 6, 14);
+}
+
+function drawStep(T, Ad, Bd) {
+  const N = 60; let x = [0, 0]; const ys = [];
+  for (let k = 0; k < N; k++) {
+    ys.push(x[0]);
+    const nx0 = Ad[0][0]*x[0] + Ad[0][1]*x[1] + Bd[0];
+    const nx1 = Ad[1][0]*x[0] + Ad[1][1]*x[1] + Bd[1];
+    x = [nx0, nx1];
+  }
+  const w = 420, h = 300, ml = 44, mb = 34, mt = 14, mr = 12;
+  yctx.clearRect(0, 0, w, h);
+  const ymax = Math.max(1.6, Math.max(...ys) * 1.05);
+  const X = k => ml + (k / (N - 1)) * (w - ml - mr), Y = y => h - mb - (y / ymax) * (h - mb - mt);
+  yctx.strokeStyle = '#e5e9f0';
+  for (let i = 0; i <= 4; i++) {
+    const y = Y(i*ymax/4); yctx.beginPath(); yctx.moveTo(ml, y); yctx.lineTo(w-mr, y); yctx.stroke();
+    yctx.fillStyle = '#8a94a6'; yctx.font = '11px sans-serif'; yctx.fillText((i*ymax/4).toFixed(1), 8, y+4);
+    const x = X(i*(N-1)/4); yctx.beginPath(); yctx.moveTo(x, mt); yctx.lineTo(x, h-mb); yctx.stroke();
+    yctx.fillText((i*T*(N-1)/4).toFixed(1), x-6, h-12);
+  }
+  yctx.strokeStyle = '#9ca3af'; yctx.setLineDash([5,4]);
+  yctx.beginPath(); yctx.moveTo(ml, Y(1)); yctx.lineTo(w-mr, Y(1)); yctx.stroke(); yctx.setLineDash([]);
+  yctx.strokeStyle = '#1F5FA8'; yctx.lineWidth = 2; yctx.beginPath();
+  ys.forEach((y, k) => { const px = X(k), py = Y(y); k ? yctx.lineTo(px, py) : yctx.moveTo(px, py); });
+  yctx.stroke();
+  yctx.fillStyle = '#1f2937'; yctx.font = '12px sans-serif';
+  yctx.fillText('采样点上的阶跃响应', ml + 6, mt + 14);
+}
+
+const sl = document.getElementById('sl');
+function update() {
+  const T = parseFloat(sl.value);
+  const { Ad, Bd } = discretize(T);
+  const ps = poles(Ad);
+  document.getElementById('tv').textContent = T.toFixed(2);
+  document.getElementById('zm').textContent = Math.max(Math.hypot(...ps[0]), Math.hypot(...ps[1])).toFixed(3);
+  document.getElementById('pv').textContent = ps.map(p => p[0].toFixed(2) + (p[1] ? (p[1] > 0 ? '+' : '') + p[1].toFixed(2) + 'j' : '')).join(', ');
+  drawZ(T, ps); drawStep(T, Ad, Bd);
+}
+sl.addEventListener('input', update);
+update();
+</script>
+</body>
+</html>

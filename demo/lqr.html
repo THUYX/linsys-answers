@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LQR 权比交互演示 · 线性系统理论</title>
+<style>
+  body{margin:0;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#fbfcfe;color:#1f2937}
+  header{background:#1F4E79;color:#fff;padding:14px 18px}
+  header a{color:#cfe2f3;text-decoration:none;margin-right:14px}
+  h1{font-size:1.15em;margin:0}
+  main{max-width:860px;margin:0 auto;padding:16px}
+  .row{display:flex;gap:14px;flex-wrap:wrap}
+  .card{background:#fff;border:1px solid #e5e9f0;border-radius:10px;padding:12px;flex:1 1 360px}
+  canvas{width:100%;height:auto;touch-action:none;display:block}
+  input[type=range]{width:100%}
+  .val{color:#1F4E79;font-weight:600;font-variant-numeric:tabular-nums}
+  .hint{color:#6b7280;font-size:.9em}
+  footer{text-align:center;color:#8a94a6;font-size:.85em;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">← 返回目录</a>
+  <a href="anim.html">参数动画</a>
+  <h1>交互演示 ②　拖动 q/r，看 LQR 极点怎么走</h1>
+</header>
+<main>
+<div class="card" style="margin-bottom:14px">
+  <label>q / r = <span class="val" id="qv"></span>　（Q = diag(q, 0)，R = 1）</label>
+  <input id="sl" type="range" min="-2" max="2" step="0.01" value="0">
+  <p class="hint">对象为双积分器。q/r 增大表示“更看重状态误差”，代价是控制量增大。</p>
+</div>
+<div class="row">
+  <div class="card"><canvas id="sp" width="380" height="380"></canvas></div>
+  <div class="card">
+    <canvas id="rp" width="420" height="300"></canvas>
+    <p class="hint">K = [<span class="val" id="k1"></span>, <span class="val" id="k2"></span>]　极点 = <span class="val" id="pl"></span><br>
+    超调 σ% = <span class="val" id="os"></span>，调节时间 t<sub>s</sub> = <span class="val" id="ts"></span> s</p>
+  </div>
+</div>
+<p class="hint">要点：q/r 从 0.01 到 100，闭环极点沿一条固定曲线左移，阻尼比始终保持 ζ≈0.707——这是 LQR 对双积分器的解析结论。</p>
+</main>
+<footer>线性系统理论 · 配套数字资源</footer>
+<script>
+const sp = document.getElementById('sp'), ctx = sp.getContext('2d');
+const rp = document.getElementById('rp'), rctx = rp.getContext('2d');
+const CX = 190, CY = 190, SC = 40;
+
+function gain(q) { const p = Math.sqrt(q); return [p, Math.sqrt(2 * p)]; }
+function polesOf(q) {
+  const [, k2] = gain(q), k1 = gain(q)[0];
+  const d = k2 * k2 - 4 * k1;
+  if (d >= 0) { const r = Math.sqrt(d); return [[(-k2 + r) / 2, 0], [(-k2 - r) / 2, 0]]; }
+  const im = Math.sqrt(-d) / 2; return [[-k2 / 2, im], [-k2 / 2, -im]];
+}
+
+function drawPlane(q) {
+  ctx.clearRect(0, 0, 380, 380);
+  ctx.fillStyle = '#f3f6fa'; ctx.fillRect(0, 0, CX, 380);
+  ctx.strokeStyle = '#e5e9f0';
+  for (let i = -4; i <= 4; i++) { const x = CX + i * SC; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 380); ctx.stroke(); }
+  for (let j = -4; j <= 4; j++) { const y = CY - j * SC; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(380, y); ctx.stroke(); }
+  ctx.strokeStyle = '#8a94a6'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0, CY); ctx.lineTo(380, CY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(CX, 0); ctx.lineTo(CX, 380); ctx.stroke();
+  // trajectory
+  ctx.strokeStyle = '#bfd3ea'; ctx.lineWidth = 2; ctx.beginPath();
+  for (let e = -2; e <= 2.001; e += 0.05) {
+    const [p1] = polesOf(Math.pow(10, e));
+    const x = CX + p1[0] * SC, y = CY - p1[1] * SC;
+    e === -2 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  // current poles
+  const ps = polesOf(q);
+  ctx.fillStyle = '#dc2626';
+  for (const p of ps) { ctx.beginPath(); ctx.arc(CX + p[0] * SC, CY - p[1] * SC, 7, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#8a94a6'; ctx.font = '12px sans-serif';
+  ctx.fillText('Re', 352, CY - 6); ctx.fillText('Im', CX + 6, 14);
+}
+
+function response(q) {
+  const [k1, k2] = gain(q);
+  const A = [[0, 1], [-k1, -k2]], B = [0, 1], C = [1, 0];
+  const dt = 0.004, N = 2200;
+  let x = [0, 0]; const ys = [];
+  const f = (x, u) => [x[1], -k1 * x[0] - k2 * x[1] + u];
+  for (let k = 0; k < N; k++) {
+    const a = f(x, 1), b = f([x[0] + dt / 2 * a[0], x[1] + dt / 2 * a[1]], 1);
+    const c = f([x[0] + dt / 2 * b[0], x[1] + dt / 2 * b[1]], 1);
+    const d = f([x[0] + dt * c[0], x[1] + dt * c[1]], 1);
+    x = [x[0] + dt / 6 * (a[0] + 2 * b[0] + 2 * c[0] + d[0]),
+         x[1] + dt / 6 * (a[1] + 2 * b[1] + 2 * c[1] + d[1])];
+    ys.push(C[0] * x[0]);
+  }
+  const w = 420, h = 300, ml = 44, mb = 34, mt = 14, mr = 12;
+  rctx.clearRect(0, 0, w, h);
+  const tmax = N * dt, ymax = Math.max(1.6, Math.max(...ys) * 1.05);
+  const X = t => ml + (t / tmax) * (w - ml - mr), Y = y => h - mb - (y / ymax) * (h - mb - mt);
+  rctx.strokeStyle = '#e5e9f0';
+  for (let i = 0; i <= 4; i++) {
+    const y = Y(i * ymax / 4); rctx.beginPath(); rctx.moveTo(ml, y); rctx.lineTo(w - mr, y); rctx.stroke();
+    rctx.fillStyle = '#8a94a6'; rctx.font = '11px sans-serif'; rctx.fillText((i * ymax / 4).toFixed(1), 8, y + 4);
+    const x = X(i * tmax / 4); rctx.beginPath(); rctx.moveTo(x, mt); rctx.lineTo(x, h - mb); rctx.stroke();
+    rctx.fillText((i * tmax / 4).toFixed(0), x - 6, h - 12);
+  }
+  rctx.strokeStyle = '#9ca3af'; rctx.setLineDash([5, 4]);
+  rctx.beginPath(); rctx.moveTo(ml, Y(1)); rctx.lineTo(w - mr, Y(1)); rctx.stroke(); rctx.setLineDash([]);
+  rctx.strokeStyle = '#1F5FA8'; rctx.lineWidth = 2; rctx.beginPath();
+  ys.forEach((y, k) => { const px = X(k * dt), py = Y(y); k ? rctx.lineTo(px, py) : rctx.moveTo(px, py); });
+  rctx.stroke();
+  rctx.fillStyle = '#1f2937'; rctx.font = '12px sans-serif'; rctx.fillText('x₁(t) 阶跃响应', ml + 6, mt + 14);
+  const peak = Math.max(...ys), os = Math.max(0, (peak - 1) * 100);
+  let ts = tmax;
+  for (let k = ys.length - 1; k >= 0; k--) if (Math.abs(ys[k] - 1) > 0.02) { ts = (k + 1) * dt; break; }
+  const ps = polesOf(q);
+  document.getElementById('k1').textContent = gain(q)[0].toFixed(2);
+  document.getElementById('k2').textContent = gain(q)[1].toFixed(2);
+  document.getElementById('pl').textContent = ps.map(p => p[0].toFixed(2) + (p[1] ? (p[1] > 0 ? '+' : '') + p[1].toFixed(2) + 'j' : '')).join(', ');
+  document.getElementById('os').textContent = os.toFixed(1);
+  document.getElementById('ts').textContent = ts.toFixed(2);
+}
+
+const sl = document.getElementById('sl');
+function update() {
+  const q = Math.pow(10, parseFloat(sl.value));
+  document.getElementById('qv').textContent = q.toFixed(2);
+  drawPlane(q); response(q);
+}
+sl.addEventListener('input', update);
+update();
+</script>
+</body>
+</html>
