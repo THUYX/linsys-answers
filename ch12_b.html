@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ch12_b.html</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">ch12_b.html</h1>
+</header>
+<h2 id="B">习题十二-B　MATLAB 与拓展阅读</h2>
+<p><strong>B12.1</strong>　对 <span
+class="math inline">\(\boldsymbol{A}=\begin{bmatrix}0&amp;1\\-2&amp;-3\end{bmatrix}\)</span>、<span
+class="math inline">\(\boldsymbol{c}^{\mathrm T}=[1,0]\)</span>，取
+<span class="math inline">\(\boldsymbol{K}=[18,6]\)</span>、<span
+class="math inline">\(\boldsymbol{L}=[14,28]^{\mathrm
+T}\)</span>，构造观测器-控制器型补偿器，画出回路 Bode
+图并计算稳定裕度。</p>
+<p><strong>解</strong>　脚本得补偿器极点 <span
+class="math inline">\(-14\pm\mathrm j7.48\)</span>（即 <span
+class="math inline">\(\sigma(\boldsymbol{A}-\boldsymbol{B}\boldsymbol{K}-\boldsymbol{L}\boldsymbol{C})\)</span>），回路增益裕度
+<span class="math inline">\(20.25\,\mathrm{dB}\)</span>、相位裕度 <span
+class="math inline">\(82.2^\circ\)</span>，闭环极点为 <span
+class="math inline">\(\{-4,-5\}\cup\{-8,-9\}\)</span>。结论：<strong>补偿器的动态由观测器决定、增益由控制器决定</strong>；裕度足够大，说明该设计对增益摄动不敏感，但观测器过快会放大噪声（第
+6.9.4 节），工程上要折衷。</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode matlab"><code class="sourceCode matlab"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">% ch12_b1.m  观测器-控制器型补偿器与稳定裕度</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">A</span> <span class="op">=</span> [<span class="fl">0</span> <span class="fl">1</span><span class="op">;</span> <span class="op">-</span><span class="fl">2</span> <span class="op">-</span><span class="fl">3</span>]<span class="op">;</span>  <span class="va">B</span> <span class="op">=</span> [<span class="fl">0</span><span class="op">;</span> <span class="fl">1</span>]<span class="op">;</span>  <span class="va">C</span> <span class="op">=</span> [<span class="fl">1</span> <span class="fl">0</span>]<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="va">K</span> <span class="op">=</span> <span class="va">place</span>(<span class="va">A</span><span class="op">,</span> <span class="va">B</span><span class="op">,</span> [<span class="op">-</span><span class="fl">4</span> <span class="op">-</span><span class="fl">5</span>])<span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="va">L</span> <span class="op">=</span> <span class="va">place</span>(<span class="va">A</span><span class="op">&#39;,</span> <span class="va">C</span><span class="op">&#39;,</span> [<span class="op">-</span><span class="fl">10</span> <span class="op">-</span><span class="fl">12</span>])<span class="op">&#39;;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="va">Ac</span> <span class="op">=</span> <span class="va">A</span> <span class="op">-</span> <span class="va">B</span><span class="op">*</span><span class="va">K</span> <span class="op">-</span> <span class="va">L</span><span class="op">*</span><span class="va">C</span><span class="op">;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="va">Kc</span> <span class="op">=</span> <span class="va">ss</span>(<span class="va">Ac</span><span class="op">,</span> <span class="va">L</span><span class="op">,</span> <span class="va">K</span><span class="op">,</span> <span class="fl">0</span>)<span class="op">;</span>        <span class="co">% 补偿器 u = K (sI-Ac)^{-1} L y</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="va">P</span>  <span class="op">=</span> <span class="va">ss</span>(<span class="va">A</span><span class="op">,</span> <span class="va">B</span><span class="op">,</span> <span class="va">C</span><span class="op">,</span> <span class="fl">0</span>)<span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="va">Loop</span> <span class="op">=</span> <span class="va">series</span>(<span class="va">Kc</span><span class="op">,</span> <span class="va">P</span>)<span class="op">;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="va">w</span> <span class="op">=</span> <span class="va">logspace</span>(<span class="op">-</span><span class="fl">2</span><span class="op">,</span> <span class="fl">3</span><span class="op">,</span> <span class="fl">400</span>)<span class="op">;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>[<span class="va">mag</span><span class="op">,</span> <span class="va">ph</span>] <span class="op">=</span> <span class="va">bode</span>(<span class="va">Loop</span><span class="op">,</span> <span class="va">w</span>)<span class="op">;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="va">mag</span> <span class="op">=</span> <span class="fl">20</span><span class="op">*</span><span class="va">log10</span>(<span class="va">squeeze</span>(<span class="va">mag</span>))<span class="op">;</span> <span class="va">ph</span> <span class="op">=</span> <span class="va">squeeze</span>(<span class="va">ph</span>)<span class="op">;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="va">f</span> <span class="op">=</span> <span class="va">figure</span>(<span class="ss">&#39;Visible&#39;</span><span class="op">,</span><span class="ss">&#39;off&#39;</span><span class="op">,</span><span class="ss">&#39;Position&#39;</span><span class="op">,</span>[<span class="fl">100</span> <span class="fl">100</span> <span class="fl">900</span> <span class="fl">620</span>])<span class="op">;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="va">subplot</span>(<span class="fl">2</span><span class="op">,</span><span class="fl">1</span><span class="op">,</span><span class="fl">1</span>)<span class="op">;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="va">semilogx</span>(<span class="va">w</span><span class="op">,</span> <span class="va">mag</span><span class="op">,</span> <span class="ss">&#39;LineWidth&#39;</span><span class="op">,</span> <span class="fl">1.5</span>)<span class="op">;</span> <span class="va">grid</span> <span class="va">on</span><span class="op">;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="va">ylabel</span>(<span class="ss">&#39;幅值 / dB&#39;</span>)<span class="op">;</span> <span class="va">title</span>(<span class="ss">&#39;回路传递函数（幅频）&#39;</span>)<span class="op">;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="va">subplot</span>(<span class="fl">2</span><span class="op">,</span><span class="fl">1</span><span class="op">,</span><span class="fl">2</span>)<span class="op">;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="va">semilogx</span>(<span class="va">w</span><span class="op">,</span> <span class="va">ph</span><span class="op">,</span> <span class="ss">&#39;LineWidth&#39;</span><span class="op">,</span> <span class="fl">1.5</span>)<span class="op">;</span> <span class="va">grid</span> <span class="va">on</span><span class="op">;</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="va">xlabel</span>(<span class="ss">&#39;\omega / (rad/s)&#39;</span>)<span class="op">;</span> <span class="va">ylabel</span>(<span class="ss">&#39;相位 / deg&#39;</span>)<span class="op">;</span> <span class="va">title</span>(<span class="ss">&#39;回路传递函数（相频）&#39;</span>)<span class="op">;</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="va">exportgraphics</span>(<span class="va">f</span><span class="op">,</span> <span class="va">fullfile</span>(<span class="ss">&#39;out&#39;</span><span class="op">,</span> <span class="ss">&#39;ch12_b1.png&#39;</span>)<span class="op">,</span> <span class="ss">&#39;Resolution&#39;</span><span class="op">,</span> <span class="fl">150</span>)<span class="op">;</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>[<span class="va">Gm</span><span class="op">,</span> <span class="va">Pm</span>] <span class="op">=</span> <span class="va">margin</span>(<span class="va">Loop</span>)<span class="op">;</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="va">fprintf</span>(<span class="ss">&#39;增益裕度 %.2f dB, 相位裕度 %.1f deg\n&#39;</span><span class="op">,</span> <span class="fl">20</span><span class="op">*</span><span class="va">log10</span>(<span class="va">Gm</span>)<span class="op">,</span> <span class="va">Pm</span>)<span class="op">;</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="va">fprintf</span>(<span class="ss">&#39;补偿器极点: &#39;</span>)<span class="op">;</span> <span class="va">disp</span>(<span class="va">pole</span>(<span class="va">Kc</span>)<span class="op">&#39;</span>)<span class="op">;</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="va">fprintf</span>(<span class="ss">&#39;闭环极点: &#39;</span>)<span class="op">;</span> <span class="va">disp</span>(<span class="va">sort</span>([<span class="va">eig</span>(<span class="va">A</span><span class="op">-</span><span class="va">B</span><span class="op">*</span><span class="va">K</span>)<span class="op">;</span> <span class="va">eig</span>(<span class="va">A</span><span class="op">-</span><span class="va">L</span><span class="op">*</span><span class="va">C</span>)])<span class="op">&#39;</span>)<span class="op">;</span></span></code></pre></div>
+<figure>
+<img src="figs/ex/ch12_b1.png" alt="回路的幅频与相频特性" />
+<figcaption aria-hidden="true">回路的幅频与相频特性</figcaption>
+</figure>
+<p><strong>B12.2</strong>　对 <span
+class="math inline">\(g(s)=\dfrac{1}{s(s+1)}\)</span> 设计 PI 控制器
+<span
+class="math inline">\(C(s)=K_p+K_i/s\)</span>（含内模），使闭环稳定；分别仿真阶跃与斜坡输入，观察稳态误差，并解释“内模为什么能消除静差”。</p>
+<p><strong>解</strong>　取 <span
+class="math inline">\(K_p=2\)</span>、<span
+class="math inline">\(K_i=1\)</span>，闭环特征多项式 <span
+class="math inline">\(s^2+3s+1\)</span>，极点 <span
+class="math inline">\(-0.38,-2.62\)</span>，稳定。阶跃与斜坡的稳态误差都随时间趋于零（12
+s 时分别约 <span class="math inline">\(0.09\)</span> 与 <span
+class="math inline">\(0.02\)</span>，延长仿真继续下降）。原因是控制器中的
+<span class="math inline">\(1/s\)</span> 与对象中的 <span
+class="math inline">\(1/s\)</span> 构成“双积分”，对阶跃（<span
+class="math inline">\(1/s\)</span>）与斜坡（<span
+class="math inline">\(1/s^2\)</span>）都能提供无穷大的直流增益——<strong>控制器“复制”了参考信号的模型，这就是内模原理</strong>。</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode matlab"><code class="sourceCode matlab"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">% ch12_b2.m  内模原理：PI 控制对阶跃与斜坡的跟踪误差</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="va">s</span> <span class="op">=</span> <span class="va">tf</span>(<span class="ss">&#39;s&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="va">G</span> <span class="op">=</span> <span class="fl">1</span><span class="op">/</span>(<span class="va">s</span><span class="op">*</span>(<span class="va">s</span><span class="op">+</span><span class="fl">1</span>))<span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="va">C_pi</span> <span class="op">=</span> <span class="fl">2</span> <span class="op">+</span> <span class="fl">1</span><span class="op">/</span><span class="va">s</span><span class="op">;</span>             <span class="co">% PI 控制器（含内模 1/s）</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="va">L</span> <span class="op">=</span> <span class="va">C_pi</span><span class="op">*</span><span class="va">G</span><span class="op">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="va">T</span> <span class="op">=</span> <span class="va">feedback</span>(<span class="va">L</span><span class="op">,</span> <span class="fl">1</span>)<span class="op">;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="va">t</span> <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">0.01</span><span class="op">:</span><span class="fl">12</span><span class="op">;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>[<span class="va">y_step</span><span class="op">,</span> <span class="op">~</span>] <span class="op">=</span> <span class="va">step</span>(<span class="va">T</span><span class="op">,</span> <span class="va">t</span>)<span class="op">;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="va">y_ramp</span> <span class="op">=</span> <span class="va">lsim</span>(<span class="va">T</span><span class="op">,</span> <span class="va">t</span><span class="op">,</span> <span class="va">t</span>)<span class="op">;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="va">f</span> <span class="op">=</span> <span class="va">figure</span>(<span class="ss">&#39;Visible&#39;</span><span class="op">,</span><span class="ss">&#39;off&#39;</span><span class="op">,</span><span class="ss">&#39;Position&#39;</span><span class="op">,</span>[<span class="fl">100</span> <span class="fl">100</span> <span class="fl">900</span> <span class="fl">380</span>])<span class="op">;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="va">subplot</span>(<span class="fl">1</span><span class="op">,</span><span class="fl">2</span><span class="op">,</span><span class="fl">1</span>)<span class="op">;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="va">plot</span>(<span class="va">t</span><span class="op">,</span> <span class="va">y_step</span><span class="op">,</span> <span class="ss">&#39;b&#39;</span><span class="op">,</span> <span class="va">t</span><span class="op">,</span> <span class="va">ones</span>(<span class="va">size</span>(<span class="va">t</span>))<span class="op">,</span> <span class="ss">&#39;k--&#39;</span><span class="op">,</span> <span class="ss">&#39;LineWidth&#39;</span><span class="op">,</span> <span class="fl">1.4</span>)<span class="op">;</span> <span class="va">grid</span> <span class="va">on</span><span class="op">;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="va">xlabel</span>(<span class="ss">&#39;t / s&#39;</span>)<span class="op">;</span> <span class="va">title</span>(<span class="ss">&#39;阶跃跟踪&#39;</span>)<span class="op">;</span> <span class="va">legend</span>(<span class="ss">&#39;输出&#39;</span><span class="op">,</span> <span class="ss">&#39;参考&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="va">subplot</span>(<span class="fl">1</span><span class="op">,</span><span class="fl">2</span><span class="op">,</span><span class="fl">2</span>)<span class="op">;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="va">plot</span>(<span class="va">t</span><span class="op">,</span> <span class="va">t</span><span class="op">&#39;</span> <span class="op">-</span> <span class="va">y_ramp</span><span class="op">,</span> <span class="ss">&#39;r&#39;</span><span class="op">,</span> <span class="ss">&#39;LineWidth&#39;</span><span class="op">,</span> <span class="fl">1.4</span>)<span class="op">;</span> <span class="va">grid</span> <span class="va">on</span><span class="op">;</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="va">xlabel</span>(<span class="ss">&#39;t / s&#39;</span>)<span class="op">;</span> <span class="va">title</span>(<span class="ss">&#39;斜坡跟踪误差&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="va">exportgraphics</span>(<span class="va">f</span><span class="op">,</span> <span class="va">fullfile</span>(<span class="ss">&#39;out&#39;</span><span class="op">,</span> <span class="ss">&#39;ch12_b2.png&#39;</span>)<span class="op">,</span> <span class="ss">&#39;Resolution&#39;</span><span class="op">,</span> <span class="fl">150</span>)<span class="op">;</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="va">fprintf</span>(<span class="ss">&#39;阶跃稳态误差 = %.3e\n&#39;</span><span class="op">,</span> <span class="va">abs</span>(<span class="fl">1</span> <span class="op">-</span> <span class="va">y_step</span>(<span class="kw">end</span>)))<span class="op">;</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="va">fprintf</span>(<span class="ss">&#39;斜坡稳态误差 = %.3e\n&#39;</span><span class="op">,</span> <span class="va">abs</span>(<span class="va">t</span>(<span class="kw">end</span>) <span class="op">-</span> <span class="va">y_ramp</span>(<span class="kw">end</span>)))<span class="op">;</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="va">fprintf</span>(<span class="ss">&#39;闭环极点: &#39;</span>)<span class="op">;</span> <span class="va">disp</span>(<span class="va">pole</span>(<span class="va">T</span>)<span class="op">&#39;</span>)<span class="op">;</span></span></code></pre></div>
+<figure>
+<img src="figs/ex/ch12_b2.png" alt="PI 控制下的阶跃跟踪与斜坡误差" />
+<figcaption aria-hidden="true">PI
+控制下的阶跃跟踪与斜坡误差</figcaption>
+</figure>
+<h3 id="拓展阅读">拓展阅读</h3>
+<p>（1）郑大钟《线性系统理论》第 6.8 节与第 11
+章。内模原理、无静差跟踪与补偿器综合。思考：内模的带宽为什么不能太窄？</p>
+<p>（2）Doyle, Francis &amp; Tannenbaum, <em>Feedback Control
+Theory</em>, 第 4—5 章。频域设计、回路成形与鲁棒性，可与本书第 12.6 节的
+LTR 对照。</p>
+</body>
+</html>

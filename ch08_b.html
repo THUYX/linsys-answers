@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ch08_b.html</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">ch08_b.html</h1>
+</header>
+<h2 id="B">习题八-B　MATLAB 与拓展阅读</h2>
+<p><strong>B8.1</strong>　设 <span
+class="math inline">\(\boldsymbol{N}(s)=[1,\ 1]\)</span>、<span
+class="math inline">\(\boldsymbol{D}(s)=\mathrm{diag}\{s+1,\
+s+2\}\)</span>，在 <span class="math inline">\(s\in[-3,0]\)</span>
+上逐点计算 <span class="math inline">\(\mathrm{rank}[\boldsymbol{D}(s);\
+\boldsymbol{N}(s)]\)</span>，验证 <span
+class="math inline">\(\boldsymbol{N}\)</span> 与 <span
+class="math inline">\(\boldsymbol{D}\)</span>
+右互质，并说明互质性判据与“无公零点”的等价性。</p>
+<p><strong>解</strong>　脚本在 301 个点上算得秩恒为 2（最小秩
+2），故右互质。若把 <span class="math inline">\(\boldsymbol{D}\)</span>
+换成 <span class="math inline">\(\mathrm{diag}\{s+1,\
+s+1\}\)</span>，则在 <span class="math inline">\(s=-1\)</span> 处 <span
+class="math inline">\(\boldsymbol{D}(-1)=\boldsymbol{0}\)</span>、秩降为
+1，说明存在公因子 <span class="math inline">\(s+1\)</span>，MFD
+可简约。结论：<strong>互质性等价于“对所有 <span
+class="math inline">\(s\)</span>，<span
+class="math inline">\([\boldsymbol{D};\boldsymbol{N}]\)</span>
+列满秩”</strong>，这正是第 8.4 节判据（8.6）的数值实现。</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode matlab"><code class="sourceCode matlab"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">% ch08_b1.m  多项式矩阵的互质性：逐点秩检验</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">s</span> <span class="op">=</span> <span class="op">-</span><span class="fl">3</span><span class="op">:</span><span class="fl">0.01</span><span class="op">:</span><span class="fl">0</span><span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="va">N</span> <span class="op">=</span> [<span class="fl">1</span><span class="op">,</span> <span class="fl">1</span>]<span class="op">;</span>                     <span class="co">% N(s) = [1, 1]</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="va">D</span> <span class="op">=</span> <span class="op">@</span>(<span class="va">x</span>) [<span class="va">x</span><span class="op">+</span><span class="fl">1</span><span class="op">,</span> <span class="fl">0</span><span class="op">;</span> <span class="fl">0</span><span class="op">,</span> <span class="va">x</span><span class="op">+</span><span class="fl">2</span>]<span class="op">;</span>      <span class="co">% D(s) = diag(s+1, s+2)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="va">r</span> <span class="op">=</span> <span class="va">zeros</span>(<span class="va">size</span>(<span class="va">s</span>))<span class="op">;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">for</span> <span class="va">k</span> <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="va">numel</span>(<span class="va">s</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">M</span> <span class="op">=</span> [<span class="va">D</span>(<span class="va">s</span>(<span class="va">k</span>))<span class="op">;</span> <span class="va">N</span>]<span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="va">r</span>(<span class="va">k</span>) <span class="op">=</span> <span class="va">rank</span>(<span class="va">M</span>)<span class="op">;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="va">f</span> <span class="op">=</span> <span class="va">figure</span>(<span class="ss">&#39;Visible&#39;</span><span class="op">,</span><span class="ss">&#39;off&#39;</span><span class="op">,</span><span class="ss">&#39;Position&#39;</span><span class="op">,</span>[<span class="fl">100</span> <span class="fl">100</span> <span class="fl">760</span> <span class="fl">380</span>])<span class="op">;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="va">plot</span>(<span class="va">s</span><span class="op">,</span> <span class="va">r</span><span class="op">,</span> <span class="ss">&#39;b&#39;</span><span class="op">,</span> <span class="ss">&#39;LineWidth&#39;</span><span class="op">,</span> <span class="fl">1.8</span>)<span class="op">;</span> <span class="va">grid</span> <span class="va">on</span><span class="op">;</span> <span class="va">ylim</span>([<span class="fl">0</span> <span class="fl">2.5</span>])<span class="op">;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="va">xlabel</span>(<span class="ss">&#39;s&#39;</span>)<span class="op">;</span> <span class="va">ylabel</span>(<span class="ss">&#39;rank([D(s); N(s)])&#39;</span>)<span class="op">;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="va">title</span>(<span class="ss">&#39;右互质：秩恒等于 2&#39;</span>)<span class="op">;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="va">exportgraphics</span>(<span class="va">f</span><span class="op">,</span> <span class="va">fullfile</span>(<span class="ss">&#39;out&#39;</span><span class="op">,</span> <span class="ss">&#39;ch08_b1.png&#39;</span>)<span class="op">,</span> <span class="ss">&#39;Resolution&#39;</span><span class="op">,</span> <span class="fl">150</span>)<span class="op">;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="va">fprintf</span>(<span class="ss">&#39;最小秩 = %d（等于 2 则右互质）\n&#39;</span><span class="op">,</span> <span class="va">min</span>(<span class="va">r</span>))<span class="op">;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="va">G</span> <span class="op">=</span> <span class="va">tf</span>({<span class="fl">1</span><span class="op">,</span> <span class="fl">1</span>}<span class="op">,</span> {[<span class="fl">1</span> <span class="fl">1</span>]<span class="op">,</span> [<span class="fl">1</span> <span class="fl">2</span>]})<span class="op">;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="va">fprintf</span>(<span class="ss">&#39;传递函数矩阵的元素数：%d\n&#39;</span><span class="op">,</span> <span class="va">numel</span>(<span class="va">G</span>))<span class="op">;</span></span></code></pre></div>
+<figure>
+<img src="figs/ex/ch08_b1.png" alt="右互质的逐点秩检验" />
+<figcaption aria-hidden="true">右互质的逐点秩检验</figcaption>
+</figure>
+<p><strong>B8.2</strong>　取 <span
+class="math inline">\(\boldsymbol{G}(s)=\mathrm{diag}\left\{\dfrac{1}{s+1},\
+\dfrac{s}{s+2}\right\}\)</span>，用
+<code>pole</code>、<code>tzero</code> 求极点与传输零点，并画出 <span
+class="math inline">\(|\det\boldsymbol{G}(\mathrm{j}\omega)|\)</span>
+说明零点在频域中的表现。</p>
+<p><strong>解</strong>　脚本得极点 <span
+class="math inline">\(-1,-2\)</span>，传输零点 <span
+class="math inline">\(s=0\)</span>；<span
+class="math inline">\(|\det\boldsymbol{G}|\)</span> 在 <span
+class="math inline">\(\omega=0\)</span> 处为 0，形成“凹陷”。这正是第
+10.2
+节零点的频域含义：<strong>零点使某个频率上的输入方向被“阻断”</strong>，对应该频率的传递矩阵降秩。多变量系统的零点还可能“隐藏”在某个通道中，只有通过行列式或史密斯-麦克米伦形才能完整看到。</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode matlab"><code class="sourceCode matlab"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">% ch08_b2.m  传递函数矩阵的极点、零点与行列式频响</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="va">s</span> <span class="op">=</span> <span class="va">tf</span>(<span class="ss">&#39;s&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="va">G</span> <span class="op">=</span> [<span class="fl">1</span><span class="op">/</span>(<span class="va">s</span><span class="op">+</span><span class="fl">1</span>)<span class="op">,</span> <span class="fl">0</span><span class="op">;</span> <span class="fl">0</span><span class="op">,</span> <span class="va">s</span><span class="op">/</span>(<span class="va">s</span><span class="op">+</span><span class="fl">2</span>)]<span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="va">fprintf</span>(<span class="ss">&#39;极点: &#39;</span>)<span class="op">;</span> <span class="va">disp</span>(<span class="va">pole</span>(<span class="va">G</span>)<span class="op">&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="va">fprintf</span>(<span class="ss">&#39;传输零点: &#39;</span>)<span class="op">;</span> <span class="va">disp</span>(<span class="va">tzero</span>(<span class="va">G</span>)<span class="op">&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="va">w</span> <span class="op">=</span> <span class="va">logspace</span>(<span class="op">-</span><span class="fl">2</span><span class="op">,</span> <span class="fl">2</span><span class="op">,</span> <span class="fl">400</span>)<span class="op">;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="va">Gj</span> <span class="op">=</span> <span class="va">squeeze</span>(<span class="va">freqresp</span>(<span class="va">G</span><span class="op">,</span> <span class="va">w</span>))<span class="op">;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="va">detG</span> <span class="op">=</span> <span class="va">Gj</span>(<span class="fl">1</span><span class="op">,</span><span class="fl">1</span><span class="op">,:</span>)<span class="op">.*</span><span class="va">Gj</span>(<span class="fl">2</span><span class="op">,</span><span class="fl">2</span><span class="op">,:</span>) <span class="op">-</span> <span class="va">Gj</span>(<span class="fl">1</span><span class="op">,</span><span class="fl">2</span><span class="op">,:</span>)<span class="op">.*</span><span class="va">Gj</span>(<span class="fl">2</span><span class="op">,</span><span class="fl">1</span><span class="op">,:</span>)<span class="op">;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="va">detG</span> <span class="op">=</span> <span class="va">detG</span>(<span class="op">:</span>)<span class="op">;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="va">f</span> <span class="op">=</span> <span class="va">figure</span>(<span class="ss">&#39;Visible&#39;</span><span class="op">,</span><span class="ss">&#39;off&#39;</span><span class="op">,</span><span class="ss">&#39;Position&#39;</span><span class="op">,</span>[<span class="fl">100</span> <span class="fl">100</span> <span class="fl">760</span> <span class="fl">420</span>])<span class="op">;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="va">loglog</span>(<span class="va">w</span><span class="op">,</span> <span class="va">abs</span>(<span class="va">detG</span>)<span class="op">,</span> <span class="ss">&#39;LineWidth&#39;</span><span class="op">,</span> <span class="fl">1.6</span>)<span class="op">;</span> <span class="va">grid</span> <span class="va">on</span><span class="op">;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="va">xlabel</span>(<span class="ss">&#39;\omega / (rad/s)&#39;</span>)<span class="op">;</span> <span class="va">ylabel</span>(<span class="ss">&#39;|det G(j\omega)|&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="va">title</span>(<span class="ss">&#39;行列式的幅频特性：零点处出现凹陷&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="va">exportgraphics</span>(<span class="va">f</span><span class="op">,</span> <span class="va">fullfile</span>(<span class="ss">&#39;out&#39;</span><span class="op">,</span> <span class="ss">&#39;ch08_b2.png&#39;</span>)<span class="op">,</span> <span class="ss">&#39;Resolution&#39;</span><span class="op">,</span> <span class="fl">150</span>)<span class="op">;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>[<span class="va">mn</span><span class="op">,</span> <span class="va">idx</span>] <span class="op">=</span> <span class="va">min</span>(<span class="va">abs</span>(<span class="va">detG</span>))<span class="op">;</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="va">fprintf</span>(<span class="ss">&#39;|det G| 最小值 %.4f（在 w = %.2f 处）\n&#39;</span><span class="op">,</span> <span class="va">mn</span><span class="op">,</span> <span class="va">w</span>(<span class="va">idx</span>))<span class="op">;</span></span></code></pre></div>
+<figure>
+<img src="figs/ex/ch08_b2.png" alt="传递函数矩阵行列式的幅频特性" />
+<figcaption aria-hidden="true">传递函数矩阵行列式的幅频特性</figcaption>
+</figure>
+<h3 id="拓展阅读">拓展阅读</h3>
+<p>（1）郑大钟《线性系统理论》第 7
+章（多项式矩阵）。单模矩阵、史密斯形、互质性与既约性。思考：为什么“单模变换不改变传递函数矩阵”？</p>
+<p>（2）Kailath, <em>Linear Systems</em>, 第 6
+章。多项式矩阵与有理函数矩阵的系统叙述，含史密斯-麦克米伦形的构造。</p>
+</body>
+</html>
