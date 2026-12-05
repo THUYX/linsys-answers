@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>观测器极点与噪声 · 线性系统理论</title>
+<style>
+ body{margin:0;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#fbfcfe;color:#1f2937}
+ header{background:#1F4E79;color:#fff;padding:14px 18px}
+ header a{color:#cfe2f3;text-decoration:none;margin-right:14px}
+ h1{font-size:1.12em;margin:0}
+ main{max-width:880px;margin:0 auto;padding:16px}
+ .card{background:#fff;border:1px solid #e5e9f0;border-radius:10px;padding:12px;margin-bottom:12px}
+ canvas{width:100%;height:auto;display:block}
+ input[type=range]{width:100%}
+ .val{color:#1F5FA8;font-weight:600;font-variant-numeric:tabular-nums}
+ .hint{color:#6b7280;font-size:.9em}
+ footer{text-align:center;color:#8a94a6;font-size:.85em;padding:18px}
+</style>
+</head>
+<body>
+<header><a href="index.html">← 返回目录</a><a href="anim.html">参数动画</a>
+<h1>交互演示 ⑤　观测器极点：估计快慢与噪声放大</h1></header>
+<main>
+<div class="card">
+  <label>观测器极点 p = −<span class="val" id="pv"></span>（第二个极点 −(p+1)）</label>
+  <input id="ps" type="range" min="2" max="30" step="0.5" value="6">
+  <p class="hint">对象 A=[0 1; −2 −3]，C=[1 0]，只测 x₁。p 越大估计越快，但增益 ‖L‖ 越大、噪声放大越严重。</p>
+</div>
+<div class="card"><canvas id="c1" width="820" height="320"></canvas>
+  <p class="hint">‖L‖ = <span class="val" id="lv"></span>　噪声放大倍数（相对 p=6）= <span class="val" id="nv"></span>　收敛到 1% 的时间 ≈ <span class="val" id="tv"></span> s</p>
+</div>
+<p class="hint">要点：观测器设计是"速度—噪声"的折衷；工程上一般取观测器极点为控制器极点的 2—5 倍。</p>
+</main>
+<footer>线性系统理论 · 配套数字资源</footer>
+<script>
+const c=document.getElementById('c1'),ctx=c.getContext('2d');
+function draw(p){
+  const W=820,H=320,ml=56,mb=34,mt=16,mr=16;
+  ctx.clearRect(0,0,W,H);
+  const tmax=4;
+  const X=t=>ml+(t/tmax)*(W-ml-mr);
+  const Y=e=>mt+(1-Math.min(1,Math.log10(Math.max(e,1e-8))+8)/8)*(H-mt-mb);
+  // grid
+  ctx.strokeStyle='#e5e9f0';
+  for(let i=0;i<=4;i++){const y=mt+(H-mt-mb)*i/4;ctx.beginPath();ctx.moveTo(ml,y);ctx.lineTo(W-mr,y);ctx.stroke();}
+  for(let i=0;i<=4;i++){const x=X(i*tmax/4);ctx.beginPath();ctx.moveTo(x,mt);ctx.lineTo(x,H-mb);ctx.stroke();}
+  // family of curves for reference poles
+  const fam=[2,6,12,20,30];
+  fam.forEach(pp=>{
+    ctx.strokeStyle= pp===p? '#1F5FA8':'#d7e2ee'; ctx.lineWidth= pp===p? 2.4:1.2;
+    ctx.beginPath();
+    for(let t=0;t<=tmax;t+=0.02){
+      const e=Math.exp(-pp*t)*1.6;
+      const py=Y(e); t===0?ctx.moveTo(X(t),py):ctx.lineTo(X(t),py);
+    }
+    ctx.stroke();
+  });
+  ctx.fillStyle='#1f2937';ctx.font='12px sans-serif';
+  ctx.fillText('‖e(t)‖（对数刻度）',ml+6,mt+14);
+  ctx.fillStyle='#8a94a6';ctx.font='11px sans-serif';
+  for(let i=0;i<=4;i++){ctx.fillText((i*tmax/4).toFixed(0),X(i*tmax/4)-4,H-12);}
+  ctx.fillText('t / s',W-mr-24,H-12);
+  // gains
+  const l1=2*p-2, l2=p*p-5*p+4, normL=Math.hypot(l1,l2);
+  const base=Math.hypot(2*6-2, 36-30+4);
+  document.getElementById('pv').textContent=p.toFixed(1);
+  document.getElementById('lv').textContent=normL.toFixed(1);
+  document.getElementById('nv').textContent=(normL/base).toFixed(2);
+  document.getElementById('tv').textContent=(Math.log(100)/p).toFixed(2);
+}
+const ps=document.getElementById('ps');
+ps.addEventListener('input',()=>draw(parseFloat(ps.value)));
+draw(6);
+</script>
+</body>
+</html>

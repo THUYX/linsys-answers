@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>离散稳定域 · 线性系统理论</title>
+<style>
+ body{margin:0;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#fbfcfe;color:#1f2937}
+ header{background:#1F4E79;color:#fff;padding:14px 18px}
+ header a{color:#cfe2f3;text-decoration:none;margin-right:14px}
+ h1{font-size:1.12em;margin:0}
+ main{max-width:880px;margin:0 auto;padding:16px}
+ .row{display:flex;gap:12px;flex-wrap:wrap}
+ .card{background:#fff;border:1px solid #e5e9f0;border-radius:10px;padding:12px;flex:1 1 380px}
+ canvas{width:100%;height:auto;touch-action:none;display:block}
+ .val{color:#1F5FA8;font-weight:600;font-variant-numeric:tabular-nums}
+ .hint{color:#6b7280;font-size:.9em}
+ footer{text-align:center;color:#8a94a6;font-size:.85em;padding:18px}
+</style>
+</head>
+<body>
+<header><a href="index.html">← 返回目录</a><a href="anim.html">参数动画</a>
+<h1>交互演示 ⑥　拖动 (a₁, a₀)，看离散系统何时稳定</h1></header>
+<main>
+<div class="row">
+  <div class="card"><canvas id="p1" width="380" height="380"></canvas>
+    <p class="hint">特征方程 z² + a₁z + a₀ = 0。蓝色三角为稳定域，拖动红点。</p></div>
+  <div class="card"><canvas id="p2" width="420" height="300"></canvas>
+    <p class="hint">a₁ = <span class="val" id="a1"></span>　a₀ = <span class="val" id="a0"></span>　
+    极点 = <span class="val" id="pl"></span>　<span class="val" id="st"></span></p></div>
+</div>
+<p class="hint">稳定条件：|a₀|&lt;1，1+a₁+a₀&gt;0，1−a₁+a₀&gt;0。这三角形就是二阶离散系统的"朱里判据"。</p>
+</main>
+<footer>线性系统理论 · 配套数字资源</footer>
+<script>
+const p1=document.getElementById('p1'),g1=p1.getContext('2d');
+const p2=document.getElementById('p2'),g2=p2.getContext('2d');
+const W=380,H=380,CX=190,CY=190,SC=55;
+let a1=-0.6,a0=0.05,drag=false;
+const toPX=(x,y)=>[CX+y*SC,CY-x*SC];
+function drawPlane(){
+  g1.clearRect(0,0,W,H);
+  g1.strokeStyle='#e5e9f0';
+  for(let i=-3;i<=3;i++){const [x]=toPX(0,i),[ ,y]=toPX(i,0);
+    g1.beginPath();g1.moveTo(x,0);g1.lineTo(x,H);g1.stroke();
+    g1.beginPath();g1.moveTo(0,y);g1.lineTo(W,y);g1.stroke();}
+  // stable triangle vertices: (-2,1),(2,1),(0,-1)
+  const tri=[[-2,1],[2,1],[0,-1]].map(([x,y])=>toPX(x,y));
+  g1.beginPath();g1.moveTo(tri[0][0],tri[0][1]);
+  tri.slice(1).forEach(p=>g1.lineTo(p[0],p[1]));g1.closePath();
+  g1.fillStyle='rgba(31,95,168,.12)';g1.fill();
+  g1.strokeStyle='#1F5FA8';g1.lineWidth=2;g1.stroke();
+  g1.strokeStyle='#8a94a6';g1.lineWidth=1.5;
+  const [ax,ay]=toPX(0,0);
+  g1.beginPath();g1.moveTo(0,ay);g1.lineTo(W,ay);g1.stroke();
+  g1.beginPath();g1.moveTo(ax,0);g1.lineTo(ax,H);g1.stroke();
+  const [px,py]=toPX(a1,a0);
+  g1.beginPath();g1.arc(px,py,8,0,7);g1.fillStyle='#dc2626';g1.fill();
+  g1.fillStyle='#8a94a6';g1.font='12px sans-serif';
+  g1.fillText('a₁',W-20,ay-6);g1.fillText('a₀',ax+6,14);
+}
+function poles(){
+  const d=a1*a1-4*a0;
+  if(d>=0){const r=Math.sqrt(d);return [[(-a1+r)/2,0],[(-a1-r)/2,0]];}
+  const im=Math.sqrt(-d)/2;return [[-a1/2,im],[-a1/2,-im]];
+}
+function drawResp(){
+  const N=30,h=[];let y1=0,y0=1; // h[0]=1, h[1]=-a1
+  h.push(1);h.push(-a1);
+  for(let k=2;k<N;k++) h.push(-a1*h[k-1]-a0*h[k-2]);
+  const w=420,hh=300,ml=44,mb=32,mt=14,mr=12;
+  g2.clearRect(0,0,w,hh);
+  const ymax=Math.max(1.2,...h.map(Math.abs));
+  const X=k=>ml+(k/(N-1))*(w-ml-mr),Y=y=>hh-mb-(y/(2*ymax)+0.5)*(hh-mt-mb);
+  g2.strokeStyle='#e5e9f0';
+  for(let i=0;i<=4;i++){const y=mt+(hh-mt-mb)*i/4;g2.beginPath();g2.moveTo(ml,y);g2.lineTo(w-mr,y);g2.stroke();}
+  g2.strokeStyle='#9ca3af';g2.beginPath();g2.moveTo(ml,Y(0));g2.lineTo(w-mr,Y(0));g2.stroke();
+  g2.strokeStyle='#1F5FA8';g2.lineWidth=2;
+  h.forEach((v,k)=>{const x=X(k);g2.beginPath();g2.moveTo(x,Y(0));g2.lineTo(x,Y(v));g2.stroke();});
+  g2.fillStyle='#1f2937';g2.font='12px sans-serif';g2.fillText('脉冲响应 h[k]',ml+6,mt+14);
+  const ps=poles(), stable=Math.abs(a0)<1 && (1+a1+a0)>0 && (1-a1+a0)>0;
+  document.getElementById('a1').textContent=a1.toFixed(2);
+  document.getElementById('a0').textContent=a0.toFixed(2);
+  document.getElementById('pl').textContent=ps.map(p=>p[0].toFixed(2)+(p[1]?(p[1]>0?'+':'')+p[1].toFixed(2)+'j':'')).join(', ');
+  const st=document.getElementById('st');
+  st.textContent=stable?'→ 稳定':'→ 不稳定';
+  st.style.color=stable?'#1F7A4D':'#B91C1C';
+}
+function redraw(){drawPlane();drawResp();}
+p1.addEventListener('pointerdown',e=>{drag=true;p1.setPointerCapture(e.pointerId);move(e);});
+p1.addEventListener('pointermove',e=>{if(drag)move(e);});
+p1.addEventListener('pointerup',()=>drag=false);
+function move(e){
+  const r=p1.getBoundingClientRect();
+  const x=(e.clientX-r.left)*(W/r.width),y=(e.clientY-r.top)*(H/r.height);
+  a1=Math.max(-2.4,Math.min(2.4,(CY-y)/SC));
+  a0=Math.max(-1.4,Math.min(1.4,(x-CX)/SC));
+  redraw();
+}
+redraw();
+</script>
+</body>
+</html>

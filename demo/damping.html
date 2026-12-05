@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阻尼比与自然频率 · 线性系统理论</title>
+<style>
+ body{margin:0;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#fbfcfe;color:#1f2937}
+ header{background:#1F4E79;color:#fff;padding:14px 18px}
+ header a{color:#cfe2f3;text-decoration:none;margin-right:14px}
+ h1{font-size:1.12em;margin:0}
+ main{max-width:880px;margin:0 auto;padding:16px}
+ .card{background:#fff;border:1px solid #e5e9f0;border-radius:10px;padding:12px;margin-bottom:12px}
+ canvas{width:100%;height:auto;display:block}
+ input[type=range]{width:100%}
+ .val{color:#1F5FA8;font-weight:600;font-variant-numeric:tabular-nums}
+ .hint{color:#6b7280;font-size:.9em}
+ footer{text-align:center;color:#8a94a6;font-size:.85em;padding:18px}
+</style>
+</head>
+<body>
+<header><a href="index.html">← 返回目录</a><a href="anim.html">参数动画</a>
+<h1>交互演示 ④　ζ 与 ω<sub>n</sub>：时域响应与频域带宽</h1></header>
+<main>
+<div class="card">
+  <label>阻尼比 ζ = <span class="val" id="zv"></span></label>
+  <input id="zs" type="range" min="0.05" max="2" step="0.01" value="0.3">
+  <label>自然频率 ω<sub>n</sub> = <span class="val" id="wv"></span> rad/s</label>
+  <input id="ws" type="range" min="0.5" max="3" step="0.05" value="1">
+</div>
+<div class="card"><canvas id="c1" width="820" height="300"></canvas></div>
+<div class="card"><canvas id="c2" width="820" height="300"></canvas>
+  <p class="hint">超调 σ% = <span class="val" id="os"></span>，峰值时间 t<sub>p</sub> = <span class="val" id="tp"></span> s，
+  调节时间 t<sub>s</sub> = <span class="val" id="ts"></span> s，带宽 ω<sub>b</sub> = <span class="val" id="wb"></span> rad/s</p>
+</div>
+<p class="hint">要点：ζ 决定振荡与超调，ω<sub>n</sub> 决定时间尺度；频域上 ζ 决定谐振峰，ω<sub>n</sub> 决定带宽位置。两者共同决定“快”与“稳”。</p>
+</main>
+<footer>线性系统理论 · 配套数字资源</footer>
+<script>
+const c1=document.getElementById('c1'),x1=c1.getContext('2d');
+const c2=document.getElementById('c2'),x2=c2.getContext('2d');
+function stepResponse(z,w){
+  const dt=0.004,N=3000,ys=[];let x=[0,0];
+  const f=(x,u)=>[x[1], -w*w*x[0]-2*z*w*x[1]+w*w*u];
+  for(let k=0;k<N;k++){
+    const a=f(x,1),b=f([x[0]+dt/2*a[0],x[1]+dt/2*a[1]],1);
+    const c=f([x[0]+dt/2*b[0],x[1]+dt/2*b[1]],1),d=f([x[0]+dt*c[0],x[1]+dt*c[1]],1);
+    x=[x[0]+dt/6*(a[0]+2*b[0]+2*c[0]+d[0]), x[1]+dt/6*(a[1]+2*b[1]+2*c[1]+d[1])];
+    ys.push(x[0]);
+  }
+  return {ys,dt};
+}
+function axes(ctx,w,h,ml,mb,mt,mr){ctx.strokeStyle='#e5e9f0';ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){const y=mt+(h-mt-mb)*i/4;ctx.beginPath();ctx.moveTo(ml,y);ctx.lineTo(w-mr,y);ctx.stroke();}}
+function draw(z,w){
+  const {ys,dt}=stepResponse(z,w);
+  const W=820,H=300,ml=50,mb=32,mt=14,mr=14;
+  x1.clearRect(0,0,W,H); axes(x1,W,H,ml,mb,mt,mr);
+  const tmax=ys.length*dt,ymax=Math.max(1.6,Math.max(...ys)*1.05);
+  const X=t=>ml+(t/tmax)*(W-ml-mr),Y=y=>H-mb-(y/ymax)*(H-mb-mt);
+  x1.fillStyle='#8a94a6';x1.font='11px sans-serif';
+  for(let i=0;i<=4;i++){x1.fillText((i*ymax/4).toFixed(1),8,Y(i*ymax/4)+4);
+    x1.fillText((i*tmax/4).toFixed(1),X(i*tmax/4)-8,H-12);}
+  x1.strokeStyle='#9ca3af';x1.setLineDash([5,4]);x1.beginPath();x1.moveTo(ml,Y(1));x1.lineTo(W-mr,Y(1));x1.stroke();x1.setLineDash([]);
+  x1.strokeStyle='#1F5FA8';x1.lineWidth=2;x1.beginPath();
+  ys.forEach((y,k)=>{const px=X(k*dt),py=Y(y);k?x1.lineTo(px,py):x1.moveTo(px,py);});x1.stroke();
+  x1.fillStyle='#1f2937';x1.font='12px sans-serif';x1.fillText('阶跃响应 y(t)',ml+6,mt+14);
+  // bode
+  x2.clearRect(0,0,W,H);
+  const wmin=-1,wmax=2;
+  const LX=f=>ml+((Math.log10(f)-wmin)/(wmax-wmin))*(W-ml-mr);
+  const mag=f=>{const s=2*Math.PI*f;return w*w/Math.sqrt(Math.pow(w*w-s*s,2)+Math.pow(2*z*w*s,2));};
+  const db=m=>20*Math.log10(Math.max(m,1e-4));
+  x2.strokeStyle='#e5e9f0';
+  for(let i=0;i<=4;i++){const y=mt+(H-mt-mb)*i/4;x2.beginPath();x2.moveTo(ml,y);x2.lineTo(W-mr,y);x2.stroke();}
+  x2.strokeStyle='#1F5FA8';x2.lineWidth=2;x2.beginPath();
+  for(let f=0.1;f<=100;f*=1.05){const d=db(mag(f));const py=mt+(H-mt-mb)*((20-d)/60);f===0.1?x2.moveTo(LX(f),py):x2.lineTo(LX(f),py);}
+  x2.stroke();
+  x2.fillStyle='#8a94a6';x2.font='11px sans-serif';
+  [0.1,1,10,100].forEach(f=>x2.fillText(f+' Hz',LX(f)-12,H-12));
+  x2.fillText('幅频 |G| (dB)',ml+6,mt+14);
+  // metrics
+  const peak=Math.max(...ys), os=Math.max(0,(peak-1)*100);
+  let ts=tmax; for(let k=ys.length-1;k>=0;k--) if(Math.abs(ys[k]-1)>0.02){ts=(k+1)*dt;break;}
+  const tp=ys.indexOf(peak)*dt;
+  // bandwidth: -3 dB of low-frequency gain (1)
+  let wb=0; for(let f=100;f>=0.1;f*=0.99){ if(db(mag(f))>=-3){wb=f*2*Math.PI;break;} }
+  document.getElementById('zv').textContent=z.toFixed(2);
+  document.getElementById('wv').textContent=w.toFixed(2);
+  document.getElementById('os').textContent=os.toFixed(1);
+  document.getElementById('tp').textContent=tp.toFixed(2);
+  document.getElementById('ts').textContent=ts.toFixed(2);
+  document.getElementById('wb').textContent=wb.toFixed(2);
+}
+function upd(){draw(parseFloat(zs.value),parseFloat(ws.value));}
+const zs=document.getElementById('zs'),ws=document.getElementById('ws');
+zs.addEventListener('input',upd);ws.addEventListener('input',upd);upd();
+</script>
+</body>
+</html>

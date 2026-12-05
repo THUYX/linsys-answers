@@ -21,47 +21,28 @@
 </style>
 </head>
 <body>
-<header>
-  <a href="../index.html">← 习题详解</a>
-  <h1>动画与交互演示</h1>
-  <div style="font-size:.9em;color:#cfe2f3">手机扫码即用，无需安装软件</div>
-</header>
+<header><a href="../index.html">← 习题详解</a>
+<h1>动画与交互演示</h1><div style="font-size:.9em;color:#cfe2f3">手机扫码即用，无需安装软件</div></header>
 <main>
-  <h2 style="margin:14px 0 8px">动态演示（GIF）</h2>
+  <h2 style="margin:14px 0 8px">参数扫描动画（8 段）</h2>
   <div class="grid">
-    <a class="card" href="anim.html#locus">
-      <span class="tag">根轨迹</span>
-      <h2>增益扫描</h2>
-      <p>k 从 0.01 到 160，看闭环极点如何移动、何时越过虚轴。</p>
-    </a>
-    <a class="card" href="anim.html#discrete">
-      <span class="tag">采样</span>
-      <h2>离散极点</h2>
-      <p>T 从 0.05 s 到 3 s，极点沿单位圆移动，T=π/2 时落到 −1。</p>
-    </a>
-    <a class="card" href="anim.html#cond">
-      <span class="tag">能控性</span>
-      <h2>能控性退化</h2>
-      <p>ε→0 时能控性矩阵条件数按 1/ε² 增长：秩满 ≠ 好控。</p>
-    </a>
+    <a class="card" href="anim.html#locus"><span class="tag">根轨迹</span><h2>增益扫描</h2><p>k 从 0.01 到 160，看极点移动与稳定上限。</p></a>
+    <a class="card" href="anim.html#discrete"><span class="tag">采样</span><h2>离散极点</h2><p>T 变化时极点沿单位圆移动，T=π/2 落到 −1。</p></a>
+    <a class="card" href="anim.html#cond"><span class="tag">能控性</span><h2>能控性退化</h2><p>ε→0 时条件数按 1/ε² 增长。</p></a>
+    <a class="card" href="anim.html#damping"><span class="tag">阻尼</span><h2>ζ 扫描</h2><p>阶跃响应随阻尼比变化，ζ=0.707 超调 4.3%。</p></a>
+    <a class="card" href="anim.html#observer"><span class="tag">观测器</span><h2>误差收敛</h2><p>观测器极点越左收敛越快，噪声也越大。</p></a>
+    <a class="card" href="anim.html#lyap"><span class="tag">稳定性</span><h2>李亚普诺夫轨线</h2><p>轨迹穿越 V 的等值线向内收缩。</p></a>
+    <a class="card" href="anim.html#lqr"><span class="tag">LQR</span><h2>权比扫描</h2><p>q/r 变化时极点沿固定曲线左移，ζ 恒 0.707。</p></a>
+    <a class="card" href="anim.html#sampling"><span class="tag">离散化</span><h2>采样周期</h2><p>T 增大时离散响应阶梯化。</p></a>
   </div>
-  <h2 style="margin:22px 0 8px">动手玩（可拖动）</h2>
+  <h2 style="margin:22px 0 8px">动手玩（6 个可拖动演示）</h2>
   <div class="grid">
-    <a class="card" href="poles.html">
-      <span class="tag">极点配置</span>
-      <h2>拖动极点看响应</h2>
-      <p>在 s 平面拖动极点，实时看阶跃响应、超调与调节时间。</p>
-    </a>
-    <a class="card" href="lqr.html">
-      <span class="tag">LQR</span>
-      <h2>拖动 q/r 看极点轨迹</h2>
-      <p>权比从 0.01 到 100，闭环极点沿固定曲线左移，ζ 恒为 0.707。</p>
-    </a>
-    <a class="card" href="discrete.html">
-      <span class="tag">离散化</span>
-      <h2>拖动 T 看单位圆</h2>
-      <p>采样周期改变时离散极点绕单位圆移动，直观理解采样定理。</p>
-    </a>
+    <a class="card" href="poles.html"><span class="tag">极点配置</span><h2>拖动极点看响应</h2><p>s 平面拖动极点，实时看超调与调节时间。</p></a>
+    <a class="card" href="lqr.html"><span class="tag">LQR</span><h2>拖动 q/r 看极点轨迹</h2><p>权比 0.01→100，极点沿曲线左移。</p></a>
+    <a class="card" href="discrete.html"><span class="tag">离散化</span><h2>拖动 T 看单位圆</h2><p>离散极点绕单位圆移动，附 ZOH 响应。</p></a>
+    <a class="card" href="damping.html"><span class="tag">二阶系统</span><h2>ζ 与 ωₙ：时域+频域</h2><p>双滑块联动阶跃响应与 Bode 图。</p></a>
+    <a class="card" href="observer.html"><span class="tag">观测器</span><h2>极点与噪声折衷</h2><p>拖动观测器极点，看收敛速度与 ‖L‖。</p></a>
+    <a class="card" href="stable.html"><span class="tag">稳定性</span><h2>离散稳定域</h2><p>在 (a₁,a₀) 平面拖动，判断三角形内外的稳定性。</p></a>
   </div>
 </main>
 <footer>线性系统理论 · 配套数字资源</footer>
