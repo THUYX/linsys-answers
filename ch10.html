@@ -170,15 +170,17 @@
     }
   </style>
   <script>
-window.MathJax = {
-  tex: {
-    inlineMath: [['\\(', '\\)'], ['$', '$']],
-    displayMath: [['\\[', '\\]'], ['$$', '$$']],
-    processEscapes: true
-  },
-  svg: {fontCache: 'global'},
-  options: {enableMenu: false}
-};
+(function () {
+  var bs = String.fromCharCode(92);
+  window.MathJax = {
+    tex: {
+      inlineMath: [[bs + "(", bs + ")"]],
+      displayMath: [[bs + "[", bs + "]"]]
+    },
+    svg: {fontCache: "global"},
+    options: {enableMenu: false}
+  };
+})();
 </script>
 <script defer="" src="mathjax/tex-svg.js"
   type="text/javascript"></script>
