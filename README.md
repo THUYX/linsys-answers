@@ -49,7 +49,7 @@
 python _tools\set_url.py https://<你的用户名>.github.io/linsys-answers
 ```
 
-脚本会自动：改写 `_tools/config.py` → 重新生成 13 个二维码 → 重新生成教材与答案册。
+脚本会自动：改写 `_tools/config.py` → 重新生成各章二维码 → 重新生成教材与答案册。
 之后打开教材任一章习题末页扫码，即可看到线上详解。
 
 ## 目录结构
@@ -67,3 +67,8 @@ python _tools\set_url.py https://<你的用户名>.github.io/linsys-answers
 - 若要更新答案：修改 `_book/qa/chXX.md` 后运行 `python _tools\build_site.py`，
   再把新的 HTML 覆盖到本仓库即可。
 - `.nojekyll` 文件用于告诉 GitHub Pages 不要用 Jekyll 处理这些页面，请保留。
+
+## MATLAB 源码
+
+`matlab/` 目录下为 24 个 B 类习题的完整脚本（`ch01_b1.m`—`ch06_b4.m`），
+在 MATLAB R2022b 中直接运行即可复现页面中的结果曲线。
