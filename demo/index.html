@@ -24,7 +24,7 @@
 <header><a href="../index.html">← 习题详解</a>
 <h1>动画与交互演示</h1><div style="font-size:.9em;color:#cfe2f3">手机扫码即用，无需安装软件</div></header>
 <main>
-  <h2 style="margin:14px 0 8px">参数扫描动画（8 段）</h2>
+  <h2 style="margin:14px 0 8px">参数扫描动画（10 段）</h2>
   <div class="grid">
     <a class="card" href="anim.html#locus"><span class="tag">根轨迹</span><h2>增益扫描</h2><p>k 从 0.01 到 160，看极点移动与稳定上限。</p></a>
     <a class="card" href="anim.html#discrete"><span class="tag">采样</span><h2>离散极点</h2><p>T 变化时极点沿单位圆移动，T=π/2 落到 −1。</p></a>
@@ -34,8 +34,10 @@
     <a class="card" href="anim.html#lyap"><span class="tag">稳定性</span><h2>李亚普诺夫轨线</h2><p>轨迹穿越 V 的等值线向内收缩。</p></a>
     <a class="card" href="anim.html#lqr"><span class="tag">LQR</span><h2>权比扫描</h2><p>q/r 变化时极点沿固定曲线左移，ζ 恒 0.707。</p></a>
     <a class="card" href="anim.html#sampling"><span class="tag">离散化</span><h2>采样周期</h2><p>T 增大时离散响应阶梯化。</p></a>
+    <a class="card" href="anim.html#series"><span class="tag">矩阵指数</span><h2>级数收敛</h2><p>截断项数 N 增大时，部分和逐步逼近 e^{At}。</p></a>
+    <a class="card" href="anim.html#pbh"><span class="tag">能控性</span><h2>PBH 扫描</h2><p>σ_min[sI−A, B] 随 s 变化，低谷对应不能控模态。</p></a>
   </div>
-  <h2 style="margin:22px 0 8px">动手玩（6 个可拖动演示）</h2>
+  <h2 style="margin:22px 0 8px">动手玩（8 个可拖动演示）</h2>
   <div class="grid">
     <a class="card" href="poles.html"><span class="tag">极点配置</span><h2>拖动极点看响应</h2><p>s 平面拖动极点，实时看超调与调节时间。</p></a>
     <a class="card" href="lqr.html"><span class="tag">LQR</span><h2>拖动 q/r 看极点轨迹</h2><p>权比 0.01→100，极点沿曲线左移。</p></a>
@@ -43,6 +45,8 @@
     <a class="card" href="damping.html"><span class="tag">二阶系统</span><h2>ζ 与 ωₙ：时域+频域</h2><p>双滑块联动阶跃响应与 Bode 图。</p></a>
     <a class="card" href="observer.html"><span class="tag">观测器</span><h2>极点与噪声折衷</h2><p>拖动观测器极点，看收敛速度与 ‖L‖。</p></a>
     <a class="card" href="stable.html"><span class="tag">稳定性</span><h2>离散稳定域</h2><p>在 (a₁,a₀) 平面拖动，判断三角形内外的稳定性。</p></a>
+    <a class="card" href="linearity.html"><span class="tag">线性性</span><h2>叠加与时不变检验</h2><p>切换系统、拖动幅值与频率，实时比较叠加误差与时移误差。</p></a>
+    <a class="card" href="ctrb.html"><span class="tag">能控性</span><h2>能控性检查器</h2><p>调整 A、B，查看 rank(Q_c)、条件数与 σ_min[sI−A, B] 曲线。</p></a>
   </div>
 </main>
 <footer>线性系统理论 · 配套数字资源</footer>

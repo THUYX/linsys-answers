@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>线性性检验 · 线性系统理论</title>
+<style>
+ body{margin:0;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#fbfcfe;color:#1f2937}
+ header{background:#1F4E79;color:#fff;padding:14px 18px}
+ header a{color:#cfe2f3;text-decoration:none;margin-right:14px}
+ h1{font-size:1.12em;margin:0}
+ main{max-width:880px;margin:0 auto;padding:16px}
+ .card{background:#fff;border:1px solid #e5e9f0;border-radius:10px;padding:12px;margin-bottom:12px}
+ canvas{width:100%;height:auto;display:block}
+ select,input[type=range]{width:100%}
+ .val{color:#1F5FA8;font-weight:600;font-variant-numeric:tabular-nums}
+ .hint{color:#6b7280;font-size:.9em}
+ footer{text-align:center;color:#8a94a6;font-size:.85em;padding:18px}
+</style>
+</head>
+<body>
+<header><a href="index.html">← 返回目录</a><a href="anim.html">参数动画</a>
+<h1>交互演示 ⑦　叠加原理与时不变性检验</h1></header>
+<main>
+<div class="card">
+  <label>选择系统：
+  <select id="sys">
+    <option value="2u">y = 2u（线性、时不变）</option>
+    <option value="ut">y = u·sin 3t（线性、时变）</option>
+    <option value="u2">y = u²（非线性、时不变）</option>
+    <option value="tanh">y = tanh u（非线性、时不变）</option>
+  </select></label>
+  <label>输入幅值 a = <span class="val" id="av"></span></label>
+  <input id="as" type="range" min="0.2" max="2" step="0.05" value="1">
+  <label>输入频率 ω = <span class="val" id="wv"></span> rad/s</label>
+  <input id="ws" type="range" min="0.5" max="3" step="0.05" value="1">
+</div>
+<div class="card"><canvas id="c1" width="820" height="320"></canvas>
+  <p class="hint">叠加误差 E<sub>s</sub> = <span class="val" id="es"></span>　时移误差 E<sub>t</sub> = <span class="val" id="et"></span>　
+  结论：<span class="val" id="cc"></span></p>
+</div>
+<p class="hint">要点：u₁(t)=a sin(ωt)、u₂(t)=0.4a cos(2t)。E_s→0 表示线性，E_t→0 表示时不变；两者互相独立。</p>
+</main>
+<footer>线性系统理论 · 配套数字资源</footer>
+<script>
+const c=document.getElementById('c1'), ctx=c.getContext('2d');
+const dt=0.02, N=301, t=[...Array(N).keys()].map(i=>i*dt);
+function H(kind,u,t){
+  switch(kind){
+    case '2u': return u.map(x=>2*x);
+    case 'ut': return u.map((x,i)=>x*Math.sin(3*t[i]));
+    case 'u2': return u.map(x=>x*x);
+    case 'tanh': return u.map(x=>Math.tanh(x));
+  }
+}
+function norm(x){return x;}
+function draw(){
+  const kind=document.getElementById('sys').value;
+  const a=parseFloat(document.getElementById('as').value);
+  const w=parseFloat(document.getElementById('ws').value);
+  const u1=t.map(tt=>a*Math.sin(w*tt));
+  const u2=t.map(tt=>0.4*a*Math.cos(2*tt));
+  const sum=u1.map((x,i)=>x+u2[i]);
+  const A=H(kind,sum,t), B=H(kind,u1,t), C=H(kind,u2,t);
+  const es=Math.max(...A.map((x,i)=>Math.abs(x-(B[i]+C[i]))));
+  const k=Math.round(0.5/dt);
+  const u1d=[...Array(k).fill(0),...u1.slice(0,k*-1)];
+  const D=H(kind,u1d,t);
+  const EtMax=Math.max(...D.map((x,i)=>Math.abs(x-(i>=k?B[i-k]:0))));
+  document.getElementById('av').textContent=a.toFixed(2);
+  document.getElementById('wv').textContent=w.toFixed(2);
+  document.getElementById('es').textContent=es.toExponential(2);
+  document.getElementById('et').textContent=EtMax.toExponential(2);
+  document.getElementById('cc').textContent=(es<1e-9?'线性':'非线性')+'、'+(EtMax<1e-9?'时不变':'时变');
+  // draw
+  const W=820,Hh=320,ml=50,mb=32,mt=14,mr=14;
+  ctx.clearRect(0,0,W,Hh);
+  ctx.strokeStyle='#e5e9f0';
+  for(let i=0;i<=4;i++){const y=mt+(Hh-mt-mb)*i/4;ctx.beginPath();ctx.moveTo(ml,y);ctx.lineTo(W-mr,y);ctx.stroke();}
+  const ymax=Math.max(1e-9,...A.map(Math.abs),...B.map(Math.abs));
+  const X=tt=>ml+(tt/t[N-1])*(W-ml-mr), Y=v=>Hh-mb-((v+ymax)/(2*ymax))*(Hh-mt-mb);
+  ctx.strokeStyle='#9ca3af';ctx.beginPath();ctx.moveTo(ml,Y(0));ctx.lineTo(W-mr,Y(0));ctx.stroke();
+  ctx.strokeStyle='#1F5FA8';ctx.lineWidth=2;ctx.beginPath();A.forEach((v,i)=>{i?ctx.lineTo(X(t[i]),Y(v)):ctx.moveTo(X(t[i]),Y(v));});ctx.stroke();
+  ctx.strokeStyle='#dc2626';ctx.lineWidth=1.4;ctx.setLineDash([5,4]);ctx.beginPath();A.forEach((v,i)=>{const wv=B[i]+C[i];i?ctx.lineTo(X(t[i]),Y(wv)):ctx.moveTo(X(t[i]),Y(wv));});ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#1F5FA8';ctx.font='12px sans-serif';ctx.fillText('H(u₁+u₂)',ml+8,mt+14);
+  ctx.fillStyle='#dc2626';ctx.fillText('H(u₁)+H(u₂)',ml+90,mt+14);
+  ctx.fillStyle='#8a94a6';ctx.font='11px sans-serif';ctx.fillText('t / s',W-mr-24,Hh-10);
+}
+['sys','as','ws'].forEach(id=>document.getElementById(id).addEventListener('input',draw));
+draw();
+</script>
+</body>
+</html>

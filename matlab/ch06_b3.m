@@ -1,0 +1,24 @@
+set(0,'DefaultFigureVisible','off'); close all;
+% ch06_b3.m  多输入系统的极点配置
+A = [0 1 0; 0 0 1; -6 -11 -6];  B = [0 1; 1 0; 0 1];
+C = [1 0 0];  p = [-2 -3 -4];
+K1 = place(A, B(:,1), p);
+K2 = place(A, B(:,2), p);
+K12 = place(A, B, p);
+fprintf('||K1|| = %.2f, ||K2|| = %.2f, ||K12|| = %.2f\n', norm(K1), norm(K2), norm(K12));
+ev = sort(real(eig(A-B*K12)));
+fprintf('闭环极点: %s\n', mat2str(ev', 4));
+fprintf('极点偏差 = %.2e\n', max(abs(ev - sort(p(:)))));
+t = 0:0.01:6;
+y1 = lsim(ss(A-B(:,1)*K1, B(:,1), C, 0), ones(size(t)), t);
+y2 = lsim(ss(A-B(:,2)*K2, B(:,2), C, 0), ones(size(t)), t);
+y12 = lsim(ss(A-B*K12, B, C, 0), [ones(size(t))', zeros(size(t))'], t);
+f = figure('Visible','off','Position',[100 100 900 380]);
+subplot(1,2,1);
+bar([norm(K1) norm(K2) norm(K12)]); grid on;
+set(gca,'XTickLabel',{'b_1','b_2','B'}); ylabel('||K||');
+title('不同输入配置的控制增益');
+subplot(1,2,2);
+plot(t, y1, t, y2, t, y12, 'LineWidth', 1.3); grid on;
+legend('b_1','b_2','双输入'); xlabel('t / s'); title('闭环阶跃响应');
+exportgraphics(f, fullfile('out','ch06_b3.png'), 'Resolution', 150);

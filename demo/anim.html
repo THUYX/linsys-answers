@@ -20,7 +20,7 @@
 </head>
 <body>
 <header><a href="index.html">← 返回目录</a><a href="../index.html">习题详解</a>
-<h1>参数扫描动画（8 段）</h1></header>
+<h1>参数扫描动画（10 段）</h1></header>
 <main>
 
 <section id="locus"><h2><span class="tag">根轨迹</span>① 增益 k 从 0.01 扫到 160</h2>
@@ -55,6 +55,14 @@
 <p class="note">同一连续对象、不同采样周期：T 增大时离散响应逐步"阶梯化"，采样间动态丢失，但稳定性仍保持。</p>
 <img src="../anim/sampling_sweep.gif" alt="采样周期动画"></section>
 
+
+<section id="series"><h2><span class="tag">矩阵指数</span>⑨ 级数截断项数 N = 1…14</h2>
+<p class="note">部分和逐步逼近 e^{At} x0；N 较小时误差集中在 t 较大的区间，N 增大后误差迅速降到机器精度。</p>
+<img src="../anim/expm_series.gif" alt="矩阵指数级数收敛动画"></section>
+
+<section id="pbh"><h2><span class="tag">能控性</span>⑩ PBH 判据扫描</h2>
+<p class="note">s 沿实轴移动，σ_min[sI−A, B] 在特征值处出现低谷；若某特征值处降为 0，则该模态不能控。</p>
+<img src="../anim/pbh_scan.gif" alt="PBH 秩扫描动画"></section>
 <p class="note">GIF 自动循环；手机上可双指放大。</p>
 </main>
 <footer>线性系统理论 · 配套数字资源</footer>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>能控性检查器 · 线性系统理论</title>
+<style>
+ body{margin:0;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#fbfcfe;color:#1f2937}
+ header{background:#1F4E79;color:#fff;padding:14px 18px}
+ header a{color:#cfe2f3;text-decoration:none;margin-right:14px}
+ h1{font-size:1.12em;margin:0}
+ main{max-width:880px;margin:0 auto;padding:16px}
+ .card{background:#fff;border:1px solid #e5e9f0;border-radius:10px;padding:12px;margin-bottom:12px}
+ canvas{width:100%;height:auto;display:block}
+ input[type=range]{width:100%}
+ .val{color:#1F5FA8;font-weight:600;font-variant-numeric:tabular-nums}
+ .hint{color:#6b7280;font-size:.9em}
+ table{border-collapse:collapse;margin:6px 0}
+ td,th{border:1px solid #e5e9f0;padding:3px 10px;font-size:.92em}
+ footer{text-align:center;color:#8a94a6;font-size:.85em;padding:18px}
+</style>
+</head>
+<body>
+<header><a href="index.html">← 返回目录</a><a href="anim.html">参数动画</a>
+<h1>交互演示 ⑧　能控性检查器：Q<sub>c</sub>、条件数与 PBH</h1></header>
+<main>
+<div class="card">
+  <p class="hint">系统 A = [0 1; −a₀ −a₁]，B = [b₁; b₂]</p>
+  <label>a₀ = <span class="val" id="a0v"></span></label><input id="a0" type="range" min="0.2" max="4" step="0.05" value="2">
+  <label>a₁ = <span class="val" id="a1v"></span></label><input id="a1" type="range" min="0.2" max="4" step="0.05" value="2">
+  <label>b₁ = <span class="val" id="b1v"></span></label><input id="b1" type="range" min="-2" max="2" step="0.05" value="1">
+  <label>b₂ = <span class="val" id="b2v"></span></label><input id="b2" type="range" min="-2" max="2" step="0.05" value="0.5">
+</div>
+<div class="card">
+  <table id="qtab"><tr><th>Q<sub>c</sub></th><th>rank</th><th>|det|</th><th>条件数</th></tr></table>
+  <p class="hint">Q<sub>c</sub> = [B, AB]，rank = <span class="val" id="rk"></span>，|det| = <span class="val" id="det"></span>，
+  条件数 = <span class="val" id="cond"></span>，结论 = <span class="val" id="cc"></span></p>
+</div>
+<div class="card"><canvas id="c1" width="820" height="320"></canvas>
+  <p class="hint">横轴为实轴上的 s，纵轴为 σ<sub>min</sub>[sI−A, B]；曲线贴近 0 的位置对应不能控模态（PBH 判据）。</p></div>
+</main>
+<footer>线性系统理论 · 配套数字资源</footer>
+<script>
+const c=document.getElementById('c1'), ctx=c.getContext('2d');
+function matmul(A,B){return [[A[0][0]*B[0][0]+A[0][1]*B[1][0],A[0][0]*B[0][1]+A[0][1]*B[1][1]],[A[1][0]*B[0][0]+A[1][1]*B[1][0],A[1][0]*B[0][1]+A[1][1]*B[1][1]]];}
+function svd2(M){
+  const a=M[0][0],b=M[0][1],cc=M[1][0],d=M[1][1];
+  const s1=a*a+b*b+cc*cc+d*d, det=a*d-b*cc;
+  const disc=Math.max(0,s1*s1-4*det*det);
+  const l1=(s1+Math.sqrt(disc))/2, l2=(s1-Math.sqrt(disc))/2;
+  return [Math.sqrt(Math.max(l1,1e-30)),Math.sqrt(Math.max(l2,1e-30))];
+}
+function draw(){
+  const a0=parseFloat(a0in.value),a1=parseFloat(a1in.value),b1=parseFloat(b1in.value),b2=parseFloat(b2in.value);
+  const A=[[0,1],[-a0,-a1]], B=[b1,b2];
+  const AB=[A[0][0]*B[0]+A[0][1]*B[1], A[1][0]*B[0]+A[1][1]*B[1]];
+  const Q=[[B[0],AB[0]],[B[1],AB[1]]];
+  const det=Q[0][0]*Q[1][1]-Q[0][1]*Q[1][0];
+  const sv=svd2(Q), cond=sv[0]/Math.max(sv[1],1e-30);
+  const rk=Math.abs(det)>1e-9?2:1;
+  document.getElementById('a0v').textContent=a0.toFixed(2);
+  document.getElementById('a1v').textContent=a1.toFixed(2);
+  document.getElementById('b1v').textContent=b1.toFixed(2);
+  document.getElementById('b2v').textContent=b2.toFixed(2);
+  document.getElementById('rk').textContent=rk;
+  document.getElementById('det').textContent=Math.abs(det).toExponential(2);
+  document.getElementById('cond').textContent=cond.toExponential(2);
+  document.getElementById('cc').textContent=rk===2?'能控':'不能控';
+  // plot sigma_min([sI-A, B]) over s in [-6,6]
+  const W=820,H=320,ml=54,mb=34,mt=16,mr=16;
+  const N=300, s0=-6, s1=6;
+  const vals=[];
+  for(let i=0;i<=N;i++){
+    const s=s0+(s1-s0)*i/N;
+    const M=[[s-A[0][0], -A[0][1], B[0]],[-A[1][0], s-A[1][1], B[1]]];
+    // smallest singular value of 2x3: via eigenvalues of M M^T
+    const p=M[0][0]*M[0][0]+M[0][1]*M[0][1]+M[0][2]*M[0][2];
+    const q=M[1][0]*M[1][0]+M[1][1]*M[1][1]+M[1][2]*M[1][2];
+    const r=M[0][0]*M[1][0]+M[0][1]*M[1][1]+M[0][2]*M[1][2];
+    const tr=p+q, det2=p*q-r*r;
+    const disc=Math.max(0,tr*tr-4*det2);
+    const lmin=(tr-Math.sqrt(disc))/2;
+    vals.push(Math.sqrt(Math.max(lmin,1e-30)));
+  }
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#e5e9f0';
+  for(let i=0;i<=4;i++){const y=mt+(H-mt-mb)*i/4;ctx.beginPath();ctx.moveTo(ml,y);ctx.lineTo(W-mr,y);ctx.stroke();}
+  for(let i=0;i<=4;i++){const x=ml+(W-ml-mr)*i/4;ctx.beginPath();ctx.moveTo(x,mt);ctx.lineTo(x,H-mb);ctx.stroke();}
+  const ymax=Math.max(...vals)*1.1;
+  const X=s=>ml+(s-s0)/(s1-s0)*(W-ml-mr), Y=v=>H-mb-(v/ymax)*(H-mt-mb);
+  ctx.strokeStyle='#1F5FA8';ctx.lineWidth=2;ctx.beginPath();
+  vals.forEach((v,i)=>{const s=s0+(s1-s0)*i/N;i?ctx.lineTo(X(s),Y(v)):ctx.moveTo(X(s),Y(v));});
+  ctx.stroke();
+  ctx.fillStyle='#8a94a6';ctx.font='11px sans-serif';
+  ctx.fillText('s',W-mr-10,H-12);ctx.fillText('σ_min',ml-6,mt+10);
+  const zx=X(0);ctx.strokeStyle='#9ca3af';ctx.beginPath();ctx.moveTo(zx,mt);ctx.lineTo(zx,H-mb);ctx.stroke();
+}
+const a0in=document.getElementById('a0'),a1in=document.getElementById('a1'),b1in=document.getElementById('b1'),b2in=document.getElementById('b2');
+[a0in,a1in,b1in,b2in].forEach(el=>el.addEventListener('input',draw));
+draw();
+</script>
+</body>
+</html>

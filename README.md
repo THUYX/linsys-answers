@@ -2,7 +2,7 @@
 
 本仓库是《线性系统理论（新编·研究方向融合版）》配套习题解答的**纯静态**站点：
 `index.html` 是目录，`ch01.html`—`ch06.html` 依次为前六章的题目与详解，
-共 57 道 A 类习题（另含 12 道 B 类习题）。页面使用 MathJax 渲染公式，无需后端。
+共 57 道 A 类习题与 24 道 B 类习题。页面公式已预先渲染为 SVG，无需后端、无需 JavaScript。
 
 ## 发布到 GitHub Pages（推荐）
 
@@ -52,9 +52,18 @@ python _tools\set_url.py https://<你的用户名>.github.io/linsys-answers
 脚本会自动：改写 `_tools/config.py` → 重新生成 13 个二维码 → 重新生成教材与答案册。
 之后打开教材任一章习题末页扫码，即可看到线上详解。
 
+## 目录结构
+
+- `ch01.html`—`ch06.html`：各章 A 类与 B 类习题详解（B 类含 MATLAB 代码与结果曲线）；
+- `figs/ex/`：B 类习题的运行结果图；
+- `matlab/`：24 个可运行的 MATLAB 脚本（`ch01_b1.m`—`ch06_b4.m`）；
+- `demo/`：8 个交互式演示页（`index.html` 为总入口）与 `anim.html`（10 段参数扫描动画）；
+- `anim/`：参数扫描动画 GIF 文件。
+
 ## 说明
 
-- 页面里的公式由 MathJax CDN 加载，访问时手机需联网（流量或 Wi-Fi 均可）。
+- 公式已做成内嵌 SVG，手机打开无需联网加载脚本。
+- 每章页后的“上一章/下一章”只在前六章内跳转。
 - 若要更新答案：修改 `_book/qa/chXX.md` 后运行 `python _tools\build_site.py`，
   再把新的 HTML 覆盖到本仓库即可。
 - `.nojekyll` 文件用于告诉 GitHub Pages 不要用 Jekyll 处理这些页面，请保留。
